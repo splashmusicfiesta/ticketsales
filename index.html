@@ -671,6 +671,7 @@
         await fetch(GOOGLE_SCRIPT_URL, {
           method: 'POST',
           mode: 'no-cors',
+          redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             ticketId: ticketId,
@@ -687,7 +688,7 @@
           })
         });
       } catch (err) {
-        console.error('Upload error:', err);
+        alert('Upload failed: ' + err.message);
       }
 
       document.getElementById('out-ticket-id').innerText = ticketId;
@@ -705,7 +706,6 @@
         document.getElementById('out-size-row').style.display = 'none';
       }
 
-      // QR 码直接指向官方大门检票核销网页
       const qrBox = document.getElementById('ticket-qrcode');
       qrBox.innerHTML = '';
       const gateVerifyUrl = `${GOOGLE_SCRIPT_URL}?id=${encodeURIComponent(ticketId)}`;
@@ -720,7 +720,6 @@
       goToStep(4);
     }
 
-    // My Ticket 实时云端找回功能
     async function lookupMyTickets() {
       const q = document.getElementById('lookup-input').value.trim();
       const resultsBox = document.getElementById('lookup-results');
@@ -736,7 +735,10 @@
       resultsBox.innerHTML = '<p style="text-align:center;color:var(--text-muted);">Checking official database...</p>';
 
       try {
-        const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=lookup&query=${encodeURIComponent(q)}`);
+        const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=lookup&query=${encodeURIComponent(q)}`, {
+          method: 'GET',
+          redirect: 'follow'
+        });
         const json = await res.json();
 
         if (!json.tickets || json.tickets.length === 0) {
@@ -782,7 +784,7 @@
           });
         }
       } catch (err) {
-        resultsBox.innerHTML = `<p style="color:#B91C1C; text-align:center;">Connection error. Please try again in a moment.</p>`;
+        resultsBox.innerHTML = `<p style="color:#B91C1C; text-align:center;">Connection error (${err.message}). Please make sure Apps Script access is set to "Anyone".</p>`;
       } finally {
         btn.disabled = false;
         btn.innerText = 'Find My Ticket 🔍';

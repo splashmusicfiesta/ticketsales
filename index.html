@@ -26,7 +26,6 @@
     body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
     h1, h2, h3, .brand-font { font-family: 'Montserrat', sans-serif; }
 
-    /* 全屏开场欢迎 Logo 动画 */
     #splash-screen {
       position: fixed; inset: 0; z-index: 9999;
       background: linear-gradient(135deg, #023E8A 0%, #0077B6 55%, #00B4D8 100%);
@@ -120,7 +119,6 @@
     }
     .btn-cta:hover { transform: translateY(-2px); }
 
-    /* 醒目安全警告公告栏 */
     .safety-alert-wrapper {
       max-width: 1040px; margin: -34px auto 10px; padding: 0 20px; position: relative; z-index: 10;
     }
@@ -210,7 +208,6 @@
     .tnc-box { background: #F8FAFC; border: 1px solid var(--border-color); padding: 18px; border-radius: 12px; font-size: 0.86rem; color: var(--text-muted); margin-top: 20px; }
     .tnc-box p { margin-bottom: 6px; }
 
-    /* 多人独立填写卡片样式 */
     .attendee-card {
       background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 16px; padding: 20px; margin-bottom: 20px;
     }
@@ -254,11 +251,15 @@
     .eticket-qr-area { text-align: center; padding: 18px; background: #F8FAFC; }
     .qr-box-holder { display: inline-block; padding: 10px; background: white; border-radius: 12px; border: 1px solid var(--border-color); }
 
+    /* 未审核锁定提示框 */
+    .qr-locked-box {
+      background: #FFFBEB; border: 2px dashed #F59E0B; border-radius: 14px; padding: 18px 14px; color: #92400E;
+    }
+
     .lookup-bar { display: flex; gap: 10px; max-width: 540px; margin: 0 auto 24px; flex-wrap: wrap; }
     .lookup-bar input { flex: 1; min-width: 220px; padding: 14px 16px; border: 2px solid var(--border-color); border-radius: 12px; font-size: 0.95rem; }
     .lookup-bar input:focus { outline: none; border-color: var(--primary-blue); }
 
-    /* Footer & Brand Social Buttons */
     footer { background: var(--deep-ocean); color: white; text-align: center; padding: 44px 20px; margin-top: 60px; }
     .contact-links { display: flex; justify-content: center; gap: 16px; margin: 20px 0 28px; flex-wrap: wrap; }
     .social-btn {
@@ -274,7 +275,6 @@
 </head>
 <body>
 
-  <!-- 开场欢迎 Logo 幕布 -->
   <div id="splash-screen" onclick="closeSplash()">
     <img src="logo.png" alt="Splash Music Fiesta Logo" class="splash-logo" onerror="this.style.display='none'">
     <div class="splash-title">THE SPLASH MUSIC FIESTA 2027</div>
@@ -318,7 +318,6 @@
     <a href="#book-now" class="btn-cta">GET YOUR TICKETS NOW 🎟️</a>
   </section>
 
-  <!-- 显眼位置：玩水区安全与年龄身高警告通知 -->
   <div class="safety-alert-wrapper">
     <div class="safety-alert-card">
       <div class="safety-alert-header">
@@ -338,10 +337,9 @@
     </div>
   </div>
 
-  <!-- Pricing Section -->
   <section class="container" id="pricing">
     <h2 class="section-title">Ticket Pricing & Bundle Tiers</h2>
-    <p class="section-desc">Free-standing / Free-seating festival entry. Each attendee gets an individual E-Ticket & QR code!</p>
+    <p class="section-desc">Free-standing / Free-seating festival entry. Official E-Ticket QR unlocks once receipt is verified!</p>
 
     <div class="pricing-grid">
       <div class="price-card featured">
@@ -377,14 +375,13 @@
     <div class="disclaimer-box">
       <strong>⚠️ Important Notes:</strong>
       <ol>
-        <li>This event is a <strong>free-standing & free-seating</strong> carnival. For Group Bookings (5 Pax), each member fills in their own IC & WhatsApp so everyone gets an individual QR pass for flexible entry!</li>
-        <li>Early Bird promotion strictly ends on <strong>23rd December 2026 at 11:59 PM</strong>.</li>
-        <li>Normal & Group tickets remain available online until <strong>23rd January 2027 at 11:59 PM</strong> (Walk-in available at RM 22).</li>
+        <li>This event is a <strong>free-standing & free-seating</strong> carnival. For Group Bookings (5 Pax), each member fills in their own real IC & WhatsApp so everyone gets an individual pass!</li>
+        <li>To prevent fake receipts, your <strong>Entry QR Code unlocks automatically under "My Ticket"</strong> once our finance team verifies your payment receipt (usually within 24 hours).</li>
+        <li>Early Bird ends on <strong>23rd Dec 2026, 11:59 PM</strong>. Normal & Group sales end on <strong>23rd Jan 2027, 11:59 PM</strong>.</li>
       </ol>
     </div>
   </section>
 
-  <!-- T-Shirt Design Section -->
   <section class="container" id="tshirt-design" style="padding-top:10px;">
     <h2 class="section-title">T-Shirt Design</h2>
     <p class="section-desc">Limited edition Splash Music Fiesta 2027 jersey design</p>
@@ -400,7 +397,6 @@
     </div>
   </section>
 
-  <!-- Map Direction Section -->
   <section class="container" id="map-direction" style="padding-top:10px;">
     <h2 class="section-title">Map Direction & Event Layout</h2>
     <p class="section-desc">TAR UMT Pahang Branch – Sports Complex, Kuantan, Pahang</p>
@@ -437,7 +433,6 @@
     </div>
   </section>
 
-  <!-- Online Ticket Reservation Section -->
   <section class="container" id="book-now">
     <h2 class="section-title">Online Ticket Reservation</h2>
     <p class="section-desc">Complete your booking in 4 simple steps</p>
@@ -447,10 +442,9 @@
         <div class="step-item active" id="ind-1">1. Select Tickets</div>
         <div class="step-item" id="ind-2">2. Payment</div>
         <div class="step-item" id="ind-3">3. Attendee Details</div>
-        <div class="step-item" id="ind-4">4. E-Tickets</div>
+        <div class="step-item" id="ind-4">4. Verification Status</div>
       </div>
 
-      <!-- Step 1 -->
       <div class="step-panel active" id="step-1">
         <div id="ticket-list-container"></div>
 
@@ -463,7 +457,6 @@
         </div>
       </div>
 
-      <!-- Step 2 -->
       <div class="step-panel" id="step-2">
         <div class="timer-banner">
           ⚠️ Order session active. Please complete your transfer within: <span id="countdown-timer">10:00</span>
@@ -497,8 +490,8 @@
         <div class="tnc-box">
           <h4>Terms & Conditions</h4>
           <p>1. All tickets and merchandise purchased are strictly non-refundable.</p>
-          <p>2. Ensure the transfer amount matches the exact total displayed above.</p>
-          <p>3. Each attendee will receive their own individual E-Ticket QR code and can check in separately using their own IC & phone number.</p>
+          <p>2. Fake or altered receipts will be permanently rejected and blacklisted.</p>
+          <p>3. Official Entry QR codes will be released under "My Ticket" once finance verification is completed.</p>
           <p>4. All participants must strictly obey the Water-Play Safety Notice (Age & Height restrictions).</p>
           <label style="display:flex; align-items:center; gap:8px; margin-top:12px; color:var(--text-dark); font-weight:700; cursor:pointer;">
             <input type="checkbox" id="agree-tnc" style="width:18px; height:18px;">
@@ -512,34 +505,34 @@
         </div>
       </div>
 
-      <!-- Step 3: 动态生成每一位参加者的独立资料卡片 -->
       <div class="step-panel" id="step-3">
         <h3 style="color:var(--deep-ocean); margin-bottom:6px;">Individual Attendee Details & Payment Proof</h3>
         <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:20px;">
-          Fill in each person's details below so everyone gets their own individual E-Ticket QR code & can retrieve it via their own IC / WhatsApp!
+          Please enter valid IC numbers (12 digits) and WhatsApp numbers so each person can unlock their personal E-Ticket once verified!
         </p>
 
         <div id="attendees-form-container"></div>
 
         <div style="background:#FFFBEB; border:1.5px solid #FDE68A; padding:18px; border-radius:14px; margin-top:10px;">
           <div class="form-group" style="margin-bottom:0;">
-            <label>Upload Payment Receipt for Entire Order (Screenshot / PDF, Max 6MB) *</label>
+            <label>Upload Official Bank / eWallet Payment Receipt (Screenshot / PDF, Max 6MB) *</label>
             <input type="file" id="inp-receipt" accept="image/*,.pdf" required>
-            <small style="color:#78350F;">*One receipt covers all attendees in this order. Make sure amount & date are clearly visible.</small>
+            <small style="color:#78350F;">*Our treasury team will manually verify this receipt before activating your Entry QR Code.</small>
           </div>
         </div>
 
         <div class="btn-row">
           <button class="btn-secondary" onclick="goToStep(2)">← Back</button>
-          <button class="btn-primary" id="btn-submit-order" onclick="submitBooking()">Submit & Generate E-Tickets ✓</button>
+          <button class="btn-primary" id="btn-submit-order" onclick="submitBooking()">Submit Order for Verification ✓</button>
         </div>
       </div>
 
-      <!-- Step 4: 为每个人渲染独立的 E-Ticket 卡片与独立二维码 -->
       <div class="step-panel" id="step-4">
-        <div style="text-align:center; margin-bottom:20px;">
-          <h2 style="color:var(--success-green);">🎉 ALL E-TICKETS GENERATED!</h2>
-          <p style="color:var(--text-muted);">Share each individual E-Ticket below with your friends, or let them retrieve theirs anytime under <strong>My Ticket</strong> using their own IC / WhatsApp!</p>
+        <div style="text-align:center; margin-bottom:20px; background:#FFFBEB; border:1.5px solid #FCD34D; padding:20px; border-radius:16px;">
+          <h2 style="color:#B45309; margin-bottom:6px;">⏳ ORDER SUBMITTED — PENDING VERIFICATION</h2>
+          <p style="color:#78350F; font-size:0.94rem;">
+            Your payment receipt has been sent to our treasury team! To prevent fake receipts, your <strong>Entry QR Code</strong> is currently locked and will unlock automatically under <strong>My Ticket</strong> once verified.
+          </p>
         </div>
 
         <div class="tickets-output-grid" id="generated-tickets-grid"></div>
@@ -551,21 +544,19 @@
     </div>
   </section>
 
-  <!-- My Ticket Lookup Section -->
   <section class="container" id="my-ticket" style="padding-top:10px;">
     <h2 class="section-title">My Ticket Lookup</h2>
-    <p class="section-desc">Enter your own registered WhatsApp Number or IC Number to retrieve your personal E-Ticket anytime.</p>
+    <p class="section-desc">Enter your registered WhatsApp Number or IC Number to check verification status & unlock your Entry QR.</p>
 
     <div class="booking-wrapper" style="max-width:740px; margin:0 auto;">
       <div class="lookup-bar">
-        <input type="text" id="lookup-input" placeholder="Enter your WhatsApp No. (e.g. 0125686697) or IC No." onkeydown="if(event.key==='Enter') lookupMyTickets()">
+        <input type="text" id="lookup-input" placeholder="Enter your WhatsApp No. (e.g. 0125686697) or 12-digit IC No." onkeydown="if(event.key==='Enter') lookupMyTickets()">
         <button class="btn-primary" id="btn-lookup" onclick="lookupMyTickets()">Find My Ticket 🔍</button>
       </div>
       <div class="tickets-output-grid" id="lookup-results"></div>
     </div>
   </section>
 
-  <!-- Footer with Official WhatsApp & Instagram Icons -->
   <footer id="contact">
     <h3>Need Help? Contact the Organizing Committee</h3>
     <div class="contact-links">
@@ -713,12 +704,12 @@
               <input type="text" class="att-name" placeholder="e.g. Tan Wei Ming" required>
             </div>
             <div class="form-group">
-              <label>IC Number (MyKad / Passport) *</label>
-              <input type="text" class="att-ic" placeholder="e.g. 050812-06-XXXX" required>
+              <label>IC Number (12 Digits / Passport) *</label>
+              <input type="text" class="att-ic" placeholder="e.g. 050812061234" required>
             </div>
             <div class="form-group">
               <label>WhatsApp Number *</label>
-              <input type="tel" class="att-phone" placeholder="e.g. 012-3456789" required>
+              <input type="tel" class="att-phone" placeholder="e.g. 0125686697" required>
             </div>
             <div class="form-group">
               <label>Email Address ${isLead ? '*' : '(Optional)'}</label>
@@ -817,8 +808,8 @@
       const leadName = cards[0].querySelector('.att-name').value.trim();
       const leadEmail = cards[0].querySelector('.att-email').value.trim();
 
-      if (!leadName || !leadEmail) {
-        alert('Please fill in Attendee #1 (Main Buyer) Name and Email.');
+      if (!leadName || !leadEmail || !leadEmail.includes('@')) {
+        alert('Please fill in a valid Full Name and Email for Attendee #1 (Main Buyer).');
         return;
       }
 
@@ -832,8 +823,11 @@
         const shirtSelect = c.querySelector('.att-shirt');
         const shirtSize = shirtSelect ? shirtSelect.value : '-';
 
-        if (!name || !ic || !phone) {
-          alert(`Please complete Name, IC, and WhatsApp Number for Attendee #${i + 1}.`);
+        const cleanIc = ic.replace(/[-\s]/g, '');
+        const cleanPhone = phone.replace(/[-\s+]/g, '');
+
+        if (name.length < 2 || cleanIc.length < 6 || cleanPhone.length < 9 || !/^\d+$/.test(cleanPhone)) {
+          alert(`Please enter a valid real Name, IC/Passport (min 6 chars), and numeric WhatsApp Number (9-12 digits) for Attendee #${i + 1}.`);
           return;
         }
 
@@ -857,7 +851,7 @@
 
       const submitBtn = document.getElementById('btn-submit-order');
       submitBtn.disabled = true;
-      submitBtn.innerText = 'Uploading & Generating Individual Tickets... ⏳';
+      submitBtn.innerText = 'Uploading Receipt for Verification... ⏳';
       clearInterval(timerInterval);
 
       const totalPaid = document.getElementById('summary-total').innerText;
@@ -884,17 +878,17 @@
         alert('Upload failed: ' + err.message);
       }
 
+      // 渲染待审核电子票据（隐藏二维码，等待财务核对后才解锁）
       const grid = document.getElementById('generated-tickets-grid');
       grid.innerHTML = '';
 
       attendeesPayload.forEach((att, idx) => {
-        const qrId = `gen-qr-${idx}`;
         const card = document.createElement('div');
         card.className = 'eticket-card';
         card.innerHTML = `
           <div class="eticket-header">
             <h3>THE SPLASH MUSIC FIESTA 2027</h3>
-            <span style="font-size:0.78rem; letter-spacing:1.5px;">INDIVIDUAL PASS #${idx + 1}</span>
+            <span style="font-size:0.78rem; letter-spacing:1.5px;">RESERVATION SLIP #${idx + 1}</span>
           </div>
           <div class="eticket-body">
             <p><span>Ticket ID:</span> <strong style="color:var(--primary-blue);">${att.ticketId}</strong></p>
@@ -903,25 +897,23 @@
             <p><span>WhatsApp:</span> <strong>${att.phone}</strong></p>
             <p><span>Pass Type:</span> <strong style="text-align:right;max-width:60%;">${att.tierLabel}</strong></p>
             <p><span>T-Shirt Size:</span> <strong>${att.shirtSize}</strong></p>
-            <p><span>Date & Venue:</span> <strong>23 Jan 2027 | Sports Complex</strong></p>
+            <p><span>Status:</span> <strong style="color:#D97706;">Pending Verification ⏳</strong></p>
           </div>
           <div class="eticket-qr-area">
-            <div id="${qrId}" class="qr-box-holder"></div>
-            <p style="font-size:0.78rem; color:var(--text-muted); margin-top:8px;">Personal Entry QR • Scan with Phone Camera</p>
+            <div class="qr-locked-box">
+              <div style="font-size:1.6rem; margin-bottom:4px;">🔒</div>
+              <strong style="font-size:0.88rem;">Entry QR Code Locked</strong>
+              <p style="font-size:0.78rem; margin-top:4px; border:none; display:block; padding:0;">
+                Unlocks automatically under <strong>My Ticket</strong> once our treasury team verifies your payment receipt.
+              </p>
+            </div>
           </div>
         `;
         grid.appendChild(card);
-
-        const gateVerifyUrl = `${GOOGLE_SCRIPT_URL}?id=${encodeURIComponent(att.ticketId)}`;
-        new QRCode(document.getElementById(qrId), {
-          text: gateVerifyUrl,
-          width: 140,
-          height: 140
-        });
       });
 
       submitBtn.disabled = false;
-      submitBtn.innerText = 'Submit & Generate E-Tickets ✓';
+      submitBtn.innerText = 'Submit Order for Verification ✓';
       goToStep(4);
     }
 
@@ -930,8 +922,8 @@
       const resultsBox = document.getElementById('lookup-results');
       const btn = document.getElementById('btn-lookup');
 
-      if (!q) {
-        alert('Please enter your WhatsApp Number or IC Number.');
+      if (q.replace(/[-\s]/g, '').length < 6) {
+        alert('Please enter your complete WhatsApp Number or IC Number (at least 6 digits).');
         return;
       }
 
@@ -958,6 +950,18 @@
             const qrId = `lookup-qr-${idx}`;
             const card = document.createElement('div');
             card.className = 'eticket-card';
+
+            const qrSectionHtml = t.isApproved
+              ? `<div id="${qrId}" class="qr-box-holder"></div>
+                 <p style="font-size:0.8rem; color:#15803D; font-weight:700; margin-top:10px;">✅ Payment Verified • Present QR & IC at Gate</p>`
+              : `<div class="qr-locked-box">
+                   <div style="font-size:1.6rem; margin-bottom:4px;">🔒</div>
+                   <strong style="font-size:0.88rem;">Entry QR Code Locked (${t.paymentStatus})</strong>
+                   <p style="font-size:0.78rem; margin-top:4px; border:none; display:block; padding:0;">
+                     Your receipt is under review by our treasury team. Refresh here once verified to reveal your QR code.
+                   </p>
+                 </div>`;
+
             card.innerHTML = `
               <div class="eticket-header">
                 <h3>THE SPLASH MUSIC FIESTA 2027</h3>
@@ -969,22 +973,21 @@
                 <p><span>IC No:</span> <strong>${t.ic}</strong></p>
                 <p><span>Pass Type:</span> <strong style="text-align:right;max-width:60%;">${t.packageText}</strong></p>
                 <p><span>T-Shirt Size:</span> <strong>${t.sizesText}</strong></p>
-                <p><span>Finance Check:</span> <strong>${t.paymentStatus}</strong></p>
+                <p><span>Finance Check:</span> <strong style="color:${t.isApproved ? '#15803D' : '#D97706'};">${t.paymentStatus}</strong></p>
                 <p><span>Gate Status:</span> <strong>${t.checkinStatus}</strong></p>
               </div>
-              <div class="eticket-qr-area">
-                <div id="${qrId}" class="qr-box-holder"></div>
-                <p style="font-size:0.8rem; color:var(--text-muted); margin-top:10px;">Personal Entry QR • Present with IC at Entrance</p>
-              </div>
+              <div class="eticket-qr-area">${qrSectionHtml}</div>
             `;
             resultsBox.appendChild(card);
 
-            const gateVerifyUrl = `${GOOGLE_SCRIPT_URL}?id=${encodeURIComponent(t.ticketId)}`;
-            new QRCode(document.getElementById(qrId), {
-              text: gateVerifyUrl,
-              width: 140,
-              height: 140
-            });
+            if (t.isApproved) {
+              const gateVerifyUrl = `${GOOGLE_SCRIPT_URL}?id=${encodeURIComponent(t.ticketId)}`;
+              new QRCode(document.getElementById(qrId), {
+                text: gateVerifyUrl,
+                width: 140,
+                height: 140
+              });
+            }
           });
         }
       } catch (err) {

@@ -71,7 +71,7 @@
 
     .nav-brand {
       display: flex; align-items: center; gap: 10px; text-decoration: none;
-      color: var(--duck-yellow); font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.95rem; flex-shrink: 0;
+      color: var(--duck-yellow); font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.95rem; flex-shrink: 0; cursor: pointer;
     }
 
     .nav-mini-logo {
@@ -80,8 +80,8 @@
 
     nav { display: flex; align-items: center; gap: 16px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
     nav::-webkit-scrollbar { display: none; }
-    nav a { color: #FFFFFF; text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: color 0.2s; }
-    nav a:hover { color: var(--duck-yellow); }
+    nav a { color: #FFFFFF; text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: color 0.2s; cursor: pointer; }
+    nav a:hover, nav a.active-nav { color: var(--duck-yellow); }
     nav a.nav-ticket-btn { background: var(--duck-yellow); color: var(--deep-ocean); padding: 6px 14px; border-radius: 20px; font-weight: 800; }
 
     @media (max-width: 720px) {
@@ -258,7 +258,6 @@
       background: #FFFBEB; border: 2px dashed #F59E0B; border-radius: 14px; padding: 18px 14px; color: #92400E;
     }
 
-    /* 电子票手环与衣服领取提示条 */
     .redemption-guide-box {
       background: #FEF2F2; border: 1.5px solid #FECACA; border-radius: 12px;
       padding: 12px; margin-top: 14px; text-align: left; font-size: 0.8rem; color: #7F1D1D;
@@ -269,14 +268,30 @@
     .lookup-bar input { flex: 1; min-width: 220px; padding: 14px 16px; border: 2px solid var(--border-color); border-radius: 12px; font-size: 0.95rem; }
     .lookup-bar input:focus { outline: none; border-color: var(--primary-blue); }
 
-    /* FAQs Help Center 样式 */
+    /* 独立隐藏式 FAQs 页面样式 */
+    #faqs-page-view {
+      display: none;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 36px 20px 60px;
+      min-height: 75vh;
+    }
+    .back-home-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: white; color: var(--deep-ocean); border: 2px solid var(--primary-blue);
+      padding: 10px 20px; border-radius: 50px; font-weight: 800; font-size: 0.9rem;
+      cursor: pointer; margin-bottom: 20px; transition: all 0.2s;
+    }
+    .back-home-btn:hover { background: var(--deep-ocean); color: var(--duck-yellow); }
+
     .faq-hero-box {
       background: linear-gradient(135deg, var(--deep-ocean), var(--primary-blue));
       color: white; border-radius: 22px; padding: 36px 24px; text-align: center; margin-bottom: 24px;
+      box-shadow: 0 12px 30px rgba(2, 62, 138, 0.16);
     }
-    .faq-hero-box h2 { color: var(--duck-yellow); font-size: 1.9rem; margin-bottom: 8px; }
+    .faq-hero-box h2 { color: var(--duck-yellow); font-size: 1.95rem; margin-bottom: 8px; }
     .faq-topic-pills {
-      display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 18px;
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 20px;
     }
     .faq-pill-btn {
       background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.35);
@@ -288,12 +303,12 @@
     }
     .faq-list { display: flex; flex-direction: column; gap: 14px; }
     .faq-item {
-      background: white; border: 1.5px solid var(--border-color); border-radius: 16px; padding: 20px 22px;
-      transition: border-color 0.2s;
+      background: white; border: 1.5px solid var(--border-color); border-radius: 16px; padding: 22px 24px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
     }
     .faq-item.highlight-topic { border-color: var(--primary-blue); background: #F0F9FF; }
-    .faq-item h4 { color: var(--deep-ocean); font-size: 1.02rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
-    .faq-item p { font-size: 0.9rem; color: var(--text-dark); line-height: 1.6; }
+    .faq-item h4 { color: var(--deep-ocean); font-size: 1.05rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .faq-item p { font-size: 0.92rem; color: var(--text-dark); line-height: 1.65; }
 
     footer { background: var(--deep-ocean); color: white; text-align: center; padding: 44px 20px; margin-top: 60px; }
     .contact-links { display: flex; justify-content: center; gap: 16px; margin: 20px 0 28px; flex-wrap: wrap; }
@@ -317,325 +332,324 @@
     <div class="splash-loader"><div class="splash-loader-bar"></div></div>
   </div>
 
-  <!-- 顶部导航栏：About 已改为 FAQs -->
+  <!-- 顶部导航栏：点击 FAQs 切换独立帮助页，点击其他菜单项自动回到主页面对应位置 -->
   <header>
-    <a href="#top-hero" class="nav-brand">
+    <a onclick="switchToMain('#top-hero')" class="nav-brand">
       <img src="logo.png" alt="Logo" class="nav-mini-logo" onerror="this.style.display='none'">
       <span>THE SPLASH MUSIC FIESTA</span>
     </a>
     <nav>
-      <a href="#faqs">FAQs</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#tshirt-design">T-Shirt Design</a>
-      <a href="#map-direction">Map Direction</a>
-      <a href="#my-ticket">My Ticket</a>
-      <a href="#book-now" class="nav-ticket-btn">Buy Tickets</a>
+      <a id="nav-faqs-btn" onclick="switchToFaqs()">FAQs</a>
+      <a onclick="switchToMain('#pricing')">Pricing</a>
+      <a onclick="switchToMain('#tshirt-design')">T-Shirt Design</a>
+      <a onclick="switchToMain('#map-direction')">Map Direction</a>
+      <a onclick="switchToMain('#my-ticket')">My Ticket</a>
+      <a onclick="switchToMain('#book-now')" class="nav-ticket-btn">Buy Tickets</a>
     </nav>
   </header>
 
-  <section class="hero" id="top-hero">
-    <div class="hero-badge">TAR UMT PAHANG BRANCH PRESENTS</div>
-    <img src="logo.png" alt="The Splash Music Fiesta 2027 Logo" class="hero-logo" onerror="this.style.display='none'">
-    <h1>THE SPLASH MUSIC FIESTA 2027</h1>
-    <div class="cn-subtitle">浪潮音乐节 · 音乐 × 市集 × 玩水狂欢</div>
+  <!-- ==================== 视图一：主页面容器 ==================== -->
+  <main id="main-page-view">
+    <section class="hero" id="top-hero">
+      <div class="hero-badge">TAR UMT PAHANG BRANCH PRESENTS</div>
+      <img src="logo.png" alt="The Splash Music Fiesta 2027 Logo" class="hero-logo" onerror="this.style.display='none'">
+      <h1>THE SPLASH MUSIC FIESTA 2027</h1>
+      <div class="cn-subtitle">浪潮音乐节 · 音乐 × 市集 × 玩水狂欢</div>
 
-    <div class="event-meta">
-      <div class="meta-pill">📅 23rd January 2027 (Saturday)</div>
-      <div class="meta-pill">⏰ 2:00 PM – 10:00 PM</div>
-      <div class="meta-pill">📍 TAR UMT Pahang Branch – Sports Complex</div>
-    </div>
-
-    <div class="highlights-strip">
-      <span class="highlight-tag">🎶 Live Music Performances</span>
-      <span class="highlight-tag">🍔 Food & Bazaar Market</span>
-      <span class="highlight-tag">💦 Splash Water Games</span>
-    </div>
-
-    <a href="#book-now" class="btn-cta">GET YOUR TICKETS NOW 🎟️</a>
-  </section>
-
-  <!-- 玩水区安全警告通知 -->
-  <div class="safety-alert-wrapper">
-    <div class="safety-alert-card">
-      <div class="safety-alert-header">
-        <span>🚨</span>
-        <span>IMPORTANT WATER-PLAY SAFETY NOTICE / 玩水区安全警告通知</span>
-      </div>
-      <ul class="safety-alert-list">
-        <li>
-          <strong>1. 年龄限制：</strong> <strong>35 岁以上成人</strong>及 <strong>13 岁以下学生/儿童</strong>，一律禁止下水游玩。
-          <span class="safety-en">Age Restriction: Adults aged above 35 and students/children aged below 13 are strictly prohibited from entering the water-play zone.</span>
-        </li>
-        <li>
-          <strong>2. 身高与安全要求：</strong> 身高 <strong>90cm 以下</strong>严禁游玩；身高 <strong>100–135cm</strong> 或<strong>不会游泳者</strong>不建议下水游玩，如仍需参与则必须穿戴救生衣及由成人全程陪同旁观。
-          <span class="safety-en">Height & Swimming Requirement: Strictly prohibited for height below 90cm. For height 100–135cm or non-swimmers, water play is not recommended; if participating, a life jacket and adult supervision are mandatory.</span>
-        </li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- Pricing Section -->
-  <section class="container" id="pricing">
-    <h2 class="section-title">Ticket Pricing & Bundle Tiers</h2>
-    <p class="section-desc">Event Time: 2:00 PM – 10:00 PM | Online ticketing closes strictly on 23 Jan 2027 at 10:00 PM.</p>
-
-    <div class="pricing-grid">
-      <div class="price-card featured">
-        <span class="badge-tag">Limited Time</span>
-        <h3>Early Bird</h3>
-        <div class="price-row"><span>Standard Pass:</span><strong>RM 15</strong></div>
-        <div class="price-row"><span>Pass + Official T-Shirt:</span><strong>RM 45</strong></div>
-        <div class="deadline-note">Ends: 23 Dec 2026, 11:59 PM</div>
+      <div class="event-meta">
+        <div class="meta-pill">📅 23rd January 2027 (Saturday)</div>
+        <div class="meta-pill">⏰ 2:00 PM – 10:00 PM</div>
+        <div class="meta-pill">📍 TAR UMT Pahang Branch – Sports Complex</div>
       </div>
 
-      <div class="price-card">
-        <h3>Normal / Walk-In</h3>
-        <div class="price-row"><span>Standard Pass:</span><strong>RM 22</strong></div>
-        <div class="price-row"><span>Pass + Official T-Shirt:</span><strong>RM 57</strong></div>
-        <div class="deadline-note" style="background:#F0F9FF; color:#0369A1;">Sales until: 23 Jan 2027, 10:00 PM</div>
+      <div class="highlights-strip">
+        <span class="highlight-tag">🎶 Live Music Performances</span>
+        <span class="highlight-tag">🍔 Food & Bazaar Market</span>
+        <span class="highlight-tag">💦 Splash Water Games</span>
       </div>
 
-      <div class="price-card featured">
-        <span class="badge-tag" style="background:#7E22CE;">Best Value (5 Pax)</span>
-        <h3>Group Bundle (5 Pax)</h3>
-        <div class="price-row"><span>5 Passes (RM 18/pax):</span><strong>RM 90</strong></div>
-        <div class="price-row"><span>5 Passes + 5 T-Shirts (RM 48/pax):</span><strong>RM 240</strong></div>
-        <div class="deadline-note" style="background:#F0F9FF; color:#0369A1;">Sales until: 23 Jan 2027, 10:00 PM</div>
-      </div>
+      <a href="#book-now" class="btn-cta">GET YOUR TICKETS NOW 🎟️</a>
+    </section>
 
-      <div class="price-card">
-        <h3>Event Merchandise</h3>
-        <div class="price-row"><span>Official T-Shirt Only:</span><strong>RM 40</strong></div>
-        <p style="font-size:0.82rem; color:var(--text-muted); margin-top:10px;">*Save RM 5 to RM 10 when purchased as a Ticket + T-Shirt Bundle!</p>
+    <!-- 玩水区安全警告通知 -->
+    <div class="safety-alert-wrapper">
+      <div class="safety-alert-card">
+        <div class="safety-alert-header">
+          <span>🚨</span>
+          <span>IMPORTANT WATER-PLAY SAFETY NOTICE / 玩水区安全警告通知</span>
+        </div>
+        <ul class="safety-alert-list">
+          <li>
+            <strong>1. 年龄限制：</strong> <strong>35 岁以上成人</strong>及 <strong>13 岁以下学生/儿童</strong>，一律禁止下水游玩。
+            <span class="safety-en">Age Restriction: Adults aged above 35 and students/children aged below 13 are strictly prohibited from entering the water-play zone.</span>
+          </li>
+          <li>
+            <strong>2. 身高与安全要求：</strong> 身高 <strong>90cm 以下</strong>严禁游玩；身高 <strong>100–135cm</strong> 或<strong>不会游泳者</strong>不建议下水游玩，如仍需参与则必须穿戴救生衣及由成人全程陪同旁观。
+            <span class="safety-en">Height & Swimming Requirement: Strictly prohibited for height below 90cm. For height 100–135cm or non-swimmers, water play is not recommended; if participating, a life jacket and adult supervision are mandatory.</span>
+          </li>
+        </ul>
       </div>
     </div>
 
-    <div class="disclaimer-box">
-      <strong>⚠️ Important Notes:</strong>
-      <ol>
-        <li>This event is a <strong>free-standing & free-seating</strong> carnival (2:00 PM – 10:00 PM). Online sales end on <strong>23rd January 2027 at 10:00 PM</strong>.</li>
-        <li><strong>Wristband Rule:</strong> Once our gate crew scans your QR and puts on your wristband, <strong>DO NOT remove or tear it</strong>. Any removed or damaged wristband becomes <strong>immediately invalid & void</strong>.</li>
-        <li>Your <strong>Entry QR Code unlocks automatically under "My Ticket"</strong> once our finance team verifies your payment receipt.</li>
-      </ol>
-    </div>
-  </section>
+    <!-- Pricing Section -->
+    <section class="container" id="pricing">
+      <h2 class="section-title">Ticket Pricing & Bundle Tiers</h2>
+      <p class="section-desc">Event Time: 2:00 PM – 10:00 PM | Online ticketing closes strictly on 23 Jan 2027 at 10:00 PM.</p>
 
-  <!-- T-Shirt Design Section -->
-  <section class="container" id="tshirt-design" style="padding-top:10px;">
-    <h2 class="section-title">T-Shirt Design</h2>
-    <p class="section-desc">Limited edition Splash Music Fiesta 2027 jersey design</p>
+      <div class="pricing-grid">
+        <div class="price-card featured">
+          <span class="badge-tag">Limited Time</span>
+          <h3>Early Bird</h3>
+          <div class="price-row"><span>Standard Pass:</span><strong>RM 15</strong></div>
+          <div class="price-row"><span>Pass + Official T-Shirt:</span><strong>RM 45</strong></div>
+          <div class="deadline-note">Ends: 23 Dec 2026, 11:59 PM</div>
+        </div>
 
-    <div class="showcase-card">
-      <img src="tshirt-design.jpg" alt="Splash Music Fiesta 2027 Official T-Shirt Design" onerror="this.style.display='none'">
-      <h4 style="color:var(--deep-ocean); font-size:1.1rem;">Splash Music Fiesta 2027 Official Jersey (Front & Back)</h4>
-      <div class="size-pills">
-        <span class="size-pill">Available Sizes:</span>
-        <span class="size-pill">XS</span><span class="size-pill">S</span><span class="size-pill">M</span>
-        <span class="size-pill">L</span><span class="size-pill">XL</span><span class="size-pill">2XL</span>
-      </div>
-    </div>
-  </section>
+        <div class="price-card">
+          <h3>Normal / Walk-In</h3>
+          <div class="price-row"><span>Standard Pass:</span><strong>RM 22</strong></div>
+          <div class="price-row"><span>Pass + Official T-Shirt:</span><strong>RM 57</strong></div>
+          <div class="deadline-note" style="background:#F0F9FF; color:#0369A1;">Sales until: 23 Jan 2027, 10:00 PM</div>
+        </div>
 
-  <!-- Map Direction Section -->
-  <section class="container" id="map-direction" style="padding-top:10px;">
-    <h2 class="section-title">Map Direction & Event Layout</h2>
-    <p class="section-desc">TAR UMT Pahang Branch – Sports Complex, Kuantan, Pahang</p>
+        <div class="price-card featured">
+          <span class="badge-tag" style="background:#7E22CE;">Best Value (5 Pax)</span>
+          <h3>Group Bundle (5 Pax)</h3>
+          <div class="price-row"><span>5 Passes (RM 18/pax):</span><strong>RM 90</strong></div>
+          <div class="price-row"><span>5 Passes + 5 T-Shirts (RM 48/pax):</span><strong>RM 240</strong></div>
+          <div class="deadline-note" style="background:#F0F9FF; color:#0369A1;">Sales until: 23 Jan 2027, 10:00 PM</div>
+        </div>
 
-    <div class="showcase-card">
-      <img src="venue-layout.jpg" alt="Splash Music Fiesta 2027 Event Layout Map"
-           onload="document.getElementById('layout-coming-soon').style.display='none';"
-           onerror="this.style.display='none'; document.getElementById('layout-coming-soon').style.display='block';">
-
-      <div id="layout-coming-soon" class="layout-placeholder">
-        <div style="font-size:2.4rem; margin-bottom:10px;">🗺️</div>
-        <h3 style="margin-bottom:8px;">Event Floor Plan & Zone Map Coming Soon</h3>
-        <p style="font-size:0.92rem; color:var(--text-muted); max-width:540px; margin:0 auto;">
-          Our team is finalizing the exact booth, stage, and water-play zone placements inside <strong>TAR UMT Pahang Sports Complex</strong>.
-        </p>
-        <div class="zones-preview">
-          <span class="zone-chip">🎤 Main Music Stage</span>
-          <span class="zone-chip">🍔 Bazaar & Food Stalls</span>
-          <span class="zone-chip">💦 Splash Water Arena</span>
-          <span class="zone-chip">🎟️ Registration & Merch Booth</span>
+        <div class="price-card">
+          <h3>Event Merchandise</h3>
+          <div class="price-row"><span>Official T-Shirt Only:</span><strong>RM 40</strong></div>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-top:10px;">*Save RM 5 to RM 10 when purchased as a Ticket + T-Shirt Bundle!</p>
         </div>
       </div>
 
-      <div class="map-action-bar">
-        <div>
-          <h4 style="color:var(--deep-ocean); font-size:1rem; margin-bottom:4px;">📍 TAR UMT Pahang Branch – Sports Complex</h4>
-          <p style="font-size:0.84rem; color:var(--text-muted);">Jalan IM 9/2, Bandar Indera Mahkota, 25200 Kuantan, Pahang</p>
-        </div>
-        <div class="map-btns">
-          <a href="https://www.google.com/maps/search/?api=1&query=TAR+UMT+Pahang+Branch+Kuantan" target="_blank" class="btn-map">🗺️ Open Google Maps</a>
-          <a href="https://waze.com/ul?q=TAR%20UMT%20Pahang%20Branch&navigate=yes" target="_blank" class="btn-map btn-waze">🚗 Open Waze</a>
+      <div class="disclaimer-box">
+        <strong>⚠️ Important Notes:</strong>
+        <ol>
+          <li>This event is a <strong>free-standing & free-seating</strong> carnival (2:00 PM – 10:00 PM). Online sales end on <strong>23rd January 2027 at 10:00 PM</strong>.</li>
+          <li><strong>Wristband Rule:</strong> Once our gate crew scans your QR and puts on your wristband, <strong>DO NOT remove or tear it</strong>. Any removed or damaged wristband becomes <strong>immediately invalid & void</strong>.</li>
+          <li>Need more details on Carparks, Lockers, or Lost & Found? Click <a onclick="switchToFaqs()" style="color:var(--primary-blue); font-weight:800; cursor:pointer; text-decoration:underline;">FAQs</a> at the top bar.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- T-Shirt Design Section -->
+    <section class="container" id="tshirt-design" style="padding-top:10px;">
+      <h2 class="section-title">T-Shirt Design</h2>
+      <p class="section-desc">Limited edition Splash Music Fiesta 2027 jersey design</p>
+
+      <div class="showcase-card">
+        <img src="tshirt-design.jpg" alt="Splash Music Fiesta 2027 Official T-Shirt Design" onerror="this.style.display='none'">
+        <h4 style="color:var(--deep-ocean); font-size:1.1rem;">Splash Music Fiesta 2027 Official Jersey (Front & Back)</h4>
+        <div class="size-pills">
+          <span class="size-pill">Available Sizes:</span>
+          <span class="size-pill">XS</span><span class="size-pill">S</span><span class="size-pill">M</span>
+          <span class="size-pill">L</span><span class="size-pill">XL</span><span class="size-pill">2XL</span>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Online Ticket Reservation Section（新流程：1.选票 -> 2.填资料+紧急联络人 -> 3.扫码付款 -> 4.状态页） -->
-  <section class="container" id="book-now">
-    <h2 class="section-title">Online Ticket Reservation</h2>
-    <p class="section-desc">Complete your booking in 4 simple steps</p>
+    <!-- Map Direction Section -->
+    <section class="container" id="map-direction" style="padding-top:10px;">
+      <h2 class="section-title">Map Direction & Event Layout</h2>
+      <p class="section-desc">TAR UMT Pahang Branch – Sports Complex, Kuantan, Pahang</p>
 
-    <div class="booking-wrapper">
-      <div class="step-indicator">
-        <div class="step-item active" id="ind-1">1. Select Tickets</div>
-        <div class="step-item" id="ind-2">2. Details & Emergency</div>
-        <div class="step-item" id="ind-3">3. Payment & Receipt</div>
-        <div class="step-item" id="ind-4">4. Verification Status</div>
-      </div>
+      <div class="showcase-card">
+        <img src="venue-layout.jpg" alt="Splash Music Fiesta 2027 Event Layout Map"
+             onload="document.getElementById('layout-coming-soon').style.display='none';"
+             onerror="this.style.display='none'; document.getElementById('layout-coming-soon').style.display='block';">
 
-      <!-- Step 1: 选票 -->
-      <div class="step-panel active" id="step-1">
-        <div id="ticket-list-container"></div>
-
-        <div class="summary-bar">
-          <div>
-            <div style="font-size:0.88rem; opacity:0.85;">Selected Items: <span id="summary-items">None</span></div>
-            <div class="total-amount">Total: RM <span id="summary-total">0</span></div>
-          </div>
-          <button class="btn-cta" onclick="goToStep(2)" style="padding:14px 28px; font-size:0.95rem;">Next: Enter Details →</button>
-        </div>
-      </div>
-
-      <!-- Step 2: 付钱前先填参加者资料 + 紧急联络人资料 -->
-      <div class="step-panel" id="step-2">
-        <h3 style="color:var(--deep-ocean); margin-bottom:6px;">Step 2: Attendee & Emergency Contact Details</h3>
-        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:20px;">
-          Please fill in each participant's real details and an Emergency Contact before proceeding to payment. (IC numbers are masked as ****XXXX on public E-Tickets for your privacy.)
-        </p>
-
-        <!-- 动态生成的单人/多人填表容器 -->
-        <div id="attendees-form-container"></div>
-
-        <!-- 紧急联络人填写卡片 -->
-        <div class="attendee-card emergency-card">
-          <div class="attendee-card-header">
-            <span class="attendee-badge ec-tag">🚨 Emergency Contact (紧急联络人) *</span>
-            <strong style="font-size:0.84rem; color:#B45309;">Required for Water-Play Safety</strong>
-          </div>
-          <div class="form-grid-2">
-            <div class="form-group">
-              <label>Emergency Contact Name *</label>
-              <input type="text" id="ec-name" placeholder="e.g. Parent / Guardian / Next of Kin" required>
-            </div>
-            <div class="form-group">
-              <label>Emergency Contact IC Number *</label>
-              <input type="text" id="ec-ic" placeholder="e.g. 750412065678" required>
-            </div>
-            <div class="form-group">
-              <label>Emergency Contact Phone *</label>
-              <input type="tel" id="ec-phone" placeholder="e.g. 012-9876543" required>
-            </div>
-            <div class="form-group">
-              <label>Emergency Contact Email *</label>
-              <input type="email" id="ec-email" placeholder="e.g. guardian@email.com" required>
-            </div>
-          </div>
-        </div>
-
-        <div class="btn-row">
-          <button class="btn-secondary" onclick="goToStep(1)">← Back</button>
-          <button class="btn-primary" onclick="goToStep(3)">Proceed to Payment →</button>
-        </div>
-      </div>
-
-      <!-- Step 3: 扫码付款 + 上传收据 + 提交 -->
-      <div class="step-panel" id="step-3">
-        <div class="timer-banner">
-          ⚠️ Order session active. Please complete your transfer within: <span id="countdown-timer">10:00</span>
-        </div>
-
-        <div style="background:#F0F9FF; padding:18px; border-radius:14px; margin-bottom:20px;">
-          <p><strong>Order Summary:</strong> <span id="pay-items">-</span></p>
-          <p><strong>Total Passes / Items:</strong> <span id="pay-pax-count">0</span></p>
-          <p><strong>Emergency Contact:</strong> <span id="pay-ec-summary">-</span></p>
-          <p style="font-size:1.25rem; color:var(--deep-ocean); margin-top:6px;"><strong>Total Amount Due: RM <span id="pay-total">0</span></strong></p>
-        </div>
-
-        <h3 style="text-align:center; color:var(--deep-ocean);">Scan QR to Pay</h3>
-        <p style="text-align:center; font-size:0.88rem; color:var(--text-muted);">Please set payment reference as: <strong>Splash Music Fiesta</strong></p>
-
-        <div class="qr-grid">
-          <div class="qr-card">
-            <h4 style="color:#005EB8;">Touch 'n Go eWallet / DuitNow</h4>
-            <img src="tng-qr.jpg" alt="TnG QR Code">
-            <p><strong>Recipient:</strong> NG CHIE CHUN</p>
-            <p style="font-size:0.82rem; color:var(--text-muted);">Scan via TnG eWallet or any Banking App</p>
-          </div>
-
-          <div class="qr-card">
-            <h4 style="color:#B45309;">Maybank QRPay</h4>
-            <img src="maybank-qr.jpg" alt="Maybank QR Code">
-            <p><strong>Recipient:</strong> Ng Chie Chun</p>
-            <p style="font-size:0.82rem; color:var(--text-muted);">Scan via MAE / Maybank2u App</p>
-          </div>
-        </div>
-
-        <div style="background:#FFFBEB; border:1.5px solid #FDE68A; padding:18px; border-radius:14px; margin-top:16px;">
-          <div class="form-group" style="margin-bottom:0;">
-            <label>Upload Official Bank / eWallet Payment Receipt (Screenshot / PDF, Max 6MB) *</label>
-            <input type="file" id="inp-receipt" accept="image/*,.pdf" required>
-            <small style="color:#78350F;">*Our treasury team will verify this receipt before unlocking your Entry QR Code.</small>
-          </div>
-        </div>
-
-        <div class="tnc-box">
-          <h4>Terms & Conditions</h4>
-          <p>1. All tickets and merchandise purchased are strictly non-refundable.</p>
-          <p>2. <strong>Wristband Policy:</strong> Once fastened on your wrist by our gate crew, removing or tearing the wristband renders it <strong>invalid & void</strong>.</p>
-          <p>3. Official Entry QR codes will unlock under "My Ticket" once finance verification is completed.</p>
-          <p>4. All participants must strictly obey the Water-Play Safety Notice (Age & Height restrictions).</p>
-          <label style="display:flex; align-items:center; gap:8px; margin-top:12px; color:var(--text-dark); font-weight:700; cursor:pointer;">
-            <input type="checkbox" id="agree-tnc" style="width:18px; height:18px;">
-            I have completed the transfer and agree to the Terms & Conditions, Wristband Policy, and Safety Rules.
-          </label>
-        </div>
-
-        <div class="btn-row">
-          <button class="btn-secondary" onclick="goToStep(2)">← Back</button>
-          <button class="btn-primary" id="btn-submit-order" onclick="submitBooking()">Submit Order for Verification ✓</button>
-        </div>
-      </div>
-
-      <!-- Step 4: 等待财务审核凭证（IC 脱敏 + 领取指南 + 手环作废警告） -->
-      <div class="step-panel" id="step-4">
-        <div style="text-align:center; margin-bottom:20px; background:#FFFBEB; border:1.5px solid #FCD34D; padding:20px; border-radius:16px;">
-          <h2 style="color:#B45309; margin-bottom:6px;">⏳ ORDER SUBMITTED — PENDING VERIFICATION</h2>
-          <p style="color:#78350F; font-size:0.94rem;">
-            Your payment receipt has been sent to our treasury team! Your <strong>Entry QR Code</strong> will unlock automatically under <strong>My Ticket</strong> once verified.
+        <div id="layout-coming-soon" class="layout-placeholder">
+          <div style="font-size:2.4rem; margin-bottom:10px;">🗺️</div>
+          <h3 style="margin-bottom:8px;">Event Floor Plan & Zone Map Coming Soon</h3>
+          <p style="font-size:0.92rem; color:var(--text-muted); max-width:540px; margin:0 auto;">
+            Our team is finalizing the exact booth, stage, and water-play zone placements inside <strong>TAR UMT Pahang Sports Complex</strong>.
           </p>
+          <div class="zones-preview">
+            <span class="zone-chip">🎤 Main Music Stage</span>
+            <span class="zone-chip">🍔 Bazaar & Food Stalls</span>
+            <span class="zone-chip">💦 Splash Water Arena</span>
+            <span class="zone-chip">🎟️ Registration & Merch Booth</span>
+          </div>
         </div>
 
-        <div class="tickets-output-grid" id="generated-tickets-grid"></div>
-
-        <div style="text-align:center; margin-top:24px;">
-          <button class="btn-secondary" onclick="location.reload()">Book Another Order</button>
+        <div class="map-action-bar">
+          <div>
+            <h4 style="color:var(--deep-ocean); font-size:1rem; margin-bottom:4px;">📍 TAR UMT Pahang Branch – Sports Complex</h4>
+            <p style="font-size:0.84rem; color:var(--text-muted);">Jalan IM 9/2, Bandar Indera Mahkota, 25200 Kuantan, Pahang</p>
+          </div>
+          <div class="map-btns">
+            <a href="https://www.google.com/maps/search/?api=1&query=TAR+UMT+Pahang+Branch+Kuantan" target="_blank" class="btn-map">🗺️ Open Google Maps</a>
+            <a href="https://waze.com/ul?q=TAR%20UMT%20Pahang%20Branch&navigate=yes" target="_blank" class="btn-map btn-waze">🚗 Open Waze</a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- My Ticket Lookup Section（IC 脱敏 + QR + 领取手环衣服详情 + Locker号） -->
-  <section class="container" id="my-ticket" style="padding-top:10px;">
-    <h2 class="section-title">My Ticket Lookup</h2>
-    <p class="section-desc">Enter your registered WhatsApp Number or IC Number to check verification status, Entry QR, and Locker assignment.</p>
+    <!-- Online Ticket Reservation Section -->
+    <section class="container" id="book-now">
+      <h2 class="section-title">Online Ticket Reservation</h2>
+      <p class="section-desc">Complete your booking in 4 simple steps</p>
 
-    <div class="booking-wrapper" style="max-width:740px; margin:0 auto;">
-      <div class="lookup-bar">
-        <input type="text" id="lookup-input" placeholder="Enter your WhatsApp No. (e.g. 0125686697) or 12-digit IC No." onkeydown="if(event.key==='Enter') lookupMyTickets()">
-        <button class="btn-primary" id="btn-lookup" onclick="lookupMyTickets()">Find My Ticket 🔍</button>
+      <div class="booking-wrapper">
+        <div class="step-indicator">
+          <div class="step-item active" id="ind-1">1. Select Tickets</div>
+          <div class="step-item" id="ind-2">2. Details & Emergency</div>
+          <div class="step-item" id="ind-3">3. Payment & Receipt</div>
+          <div class="step-item" id="ind-4">4. Verification Status</div>
+        </div>
+
+        <div class="step-panel active" id="step-1">
+          <div id="ticket-list-container"></div>
+
+          <div class="summary-bar">
+            <div>
+              <div style="font-size:0.88rem; opacity:0.85;">Selected Items: <span id="summary-items">None</span></div>
+              <div class="total-amount">Total: RM <span id="summary-total">0</span></div>
+            </div>
+            <button class="btn-cta" onclick="goToStep(2)" style="padding:14px 28px; font-size:0.95rem;">Next: Enter Details →</button>
+          </div>
+        </div>
+
+        <div class="step-panel" id="step-2">
+          <h3 style="color:var(--deep-ocean); margin-bottom:6px;">Step 2: Attendee & Emergency Contact Details</h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:20px;">
+            Please fill in each participant's real details and an Emergency Contact before proceeding to payment. (IC numbers are masked as ****XXXX on E-Tickets for privacy.)
+          </p>
+
+          <div id="attendees-form-container"></div>
+
+          <div class="attendee-card emergency-card">
+            <div class="attendee-card-header">
+              <span class="attendee-badge ec-tag">🚨 Emergency Contact (紧急联络人) *</span>
+              <strong style="font-size:0.84rem; color:#B45309;">Required for Water-Play Safety</strong>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Emergency Contact Name *</label>
+                <input type="text" id="ec-name" placeholder="e.g. Parent / Guardian / Next of Kin" required>
+              </div>
+              <div class="form-group">
+                <label>Emergency Contact IC Number *</label>
+                <input type="text" id="ec-ic" placeholder="e.g. 750412065678" required>
+              </div>
+              <div class="form-group">
+                <label>Emergency Contact Phone *</label>
+                <input type="tel" id="ec-phone" placeholder="e.g. 012-9876543" required>
+              </div>
+              <div class="form-group">
+                <label>Emergency Contact Email *</label>
+                <input type="email" id="ec-email" placeholder="e.g. guardian@email.com" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-secondary" onclick="goToStep(1)">← Back</button>
+            <button class="btn-primary" onclick="goToStep(3)">Proceed to Payment →</button>
+          </div>
+        </div>
+
+        <div class="step-panel" id="step-3">
+          <div class="timer-banner">
+            ⚠️ Order session active. Please complete your transfer within: <span id="countdown-timer">10:00</span>
+          </div>
+
+          <div style="background:#F0F9FF; padding:18px; border-radius:14px; margin-bottom:20px;">
+            <p><strong>Order Summary:</strong> <span id="pay-items">-</span></p>
+            <p><strong>Total Passes / Items:</strong> <span id="pay-pax-count">0</span></p>
+            <p><strong>Emergency Contact:</strong> <span id="pay-ec-summary">-</span></p>
+            <p style="font-size:1.25rem; color:var(--deep-ocean); margin-top:6px;"><strong>Total Amount Due: RM <span id="pay-total">0</span></strong></p>
+          </div>
+
+          <h3 style="text-align:center; color:var(--deep-ocean);">Scan QR to Pay</h3>
+          <p style="text-align:center; font-size:0.88rem; color:var(--text-muted);">Please set payment reference as: <strong>Splash Music Fiesta</strong></p>
+
+          <div class="qr-grid">
+            <div class="qr-card">
+              <h4 style="color:#005EB8;">Touch 'n Go eWallet / DuitNow</h4>
+              <img src="tng-qr.jpg" alt="TnG QR Code">
+              <p><strong>Recipient:</strong> NG CHIE CHUN</p>
+              <p style="font-size:0.82rem; color:var(--text-muted);">Scan via TnG eWallet or any Banking App</p>
+            </div>
+
+            <div class="qr-card">
+              <h4 style="color:#B45309;">Maybank QRPay</h4>
+              <img src="maybank-qr.jpg" alt="Maybank QR Code">
+              <p><strong>Recipient:</strong> Ng Chie Chun</p>
+              <p style="font-size:0.82rem; color:var(--text-muted);">Scan via MAE / Maybank2u App</p>
+            </div>
+          </div>
+
+          <div style="background:#FFFBEB; border:1.5px solid #FDE68A; padding:18px; border-radius:14px; margin-top:16px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Upload Official Bank / eWallet Payment Receipt (Screenshot / PDF, Max 6MB) *</label>
+              <input type="file" id="inp-receipt" accept="image/*,.pdf" required>
+              <small style="color:#78350F;">*Our treasury team will verify this receipt before unlocking your Entry QR Code.</small>
+            </div>
+          </div>
+
+          <div class="tnc-box">
+            <h4>Terms & Conditions</h4>
+            <p>1. All tickets and merchandise purchased are strictly non-refundable.</p>
+            <p>2. <strong>Wristband Policy:</strong> Once fastened on your wrist by our gate crew, removing or tearing the wristband renders it <strong>invalid & void</strong>.</p>
+            <p>3. Official Entry QR codes will unlock under "My Ticket" once finance verification is completed.</p>
+            <p>4. All participants must strictly obey the Water-Play Safety Notice (Age & Height restrictions).</p>
+            <label style="display:flex; align-items:center; gap:8px; margin-top:12px; color:var(--text-dark); font-weight:700; cursor:pointer;">
+              <input type="checkbox" id="agree-tnc" style="width:18px; height:18px;">
+              I have completed the transfer and agree to the Terms & Conditions, Wristband Policy, and Safety Rules.
+            </label>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-secondary" onclick="goToStep(2)">← Back</button>
+            <button class="btn-primary" id="btn-submit-order" onclick="submitBooking()">Submit Order for Verification ✓</button>
+          </div>
+        </div>
+
+        <div class="step-panel" id="step-4">
+          <div style="text-align:center; margin-bottom:20px; background:#FFFBEB; border:1.5px solid #FCD34D; padding:20px; border-radius:16px;">
+            <h2 style="color:#B45309; margin-bottom:6px;">⏳ ORDER SUBMITTED — PENDING VERIFICATION</h2>
+            <p style="color:#78350F; font-size:0.94rem;">
+              Your payment receipt has been sent to our treasury team! Your <strong>Entry QR Code</strong> will unlock automatically under <strong>My Ticket</strong> once verified.
+            </p>
+          </div>
+
+          <div class="tickets-output-grid" id="generated-tickets-grid"></div>
+
+          <div style="text-align:center; margin-top:24px;">
+            <button class="btn-secondary" onclick="location.reload()">Book Another Order</button>
+          </div>
+        </div>
       </div>
-      <div class="tickets-output-grid" id="lookup-results"></div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FAQs Help Center Section -->
-  <section class="container" id="faqs" style="padding-top:10px;">
+    <!-- My Ticket Lookup Section -->
+    <section class="container" id="my-ticket" style="padding-top:10px;">
+      <h2 class="section-title">My Ticket Lookup</h2>
+      <p class="section-desc">Enter your registered WhatsApp Number or IC Number to check verification status, Entry QR, and Locker assignment.</p>
+
+      <div class="booking-wrapper" style="max-width:740px; margin:0 auto;">
+        <div class="lookup-bar">
+          <input type="text" id="lookup-input" placeholder="Enter your WhatsApp No. (e.g. 0125686697) or 12-digit IC No." onkeydown="if(event.key==='Enter') lookupMyTickets()">
+          <button class="btn-primary" id="btn-lookup" onclick="lookupMyTickets()">Find My Ticket 🔍</button>
+        </div>
+        <div class="tickets-output-grid" id="lookup-results"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 视图二：独立隐藏式 FAQs 帮助页面 ==================== -->
+  <section id="faqs-page-view">
+    <button class="back-home-btn" onclick="switchToMain('#top-hero')">← Back to Ticketing Home</button>
+
     <div class="faq-hero-box">
       <h2>Hi, How can we help? 👋</h2>
-      <p style="opacity:0.9; font-size:0.95rem;">Quick answers for The Splash Music Fiesta 2027 (23 Jan 2027, 2:00 PM – 10:00 PM)</p>
+      <p style="opacity:0.9; font-size:0.95rem;">Select a topic below to view answers for The Splash Music Fiesta 2027</p>
       <div class="faq-topic-pills">
         <button class="faq-pill-btn active" onclick="filterFaq('all', this)">All Topics</button>
         <button class="faq-pill-btn" onclick="filterFaq('payment', this)">💳 Payment & Verification</button>
@@ -650,7 +664,7 @@
       <div class="faq-item" data-topic="payment">
         <h4>💳 Payment & E-Ticket Verification (付费与审核问题)</h4>
         <p>
-          After transferring via Touch 'n Go eWallet / DuitNow or Maybank QRPay and uploading your receipt, our treasury team manually verifies your payment within 24 hours. Once verified, open <strong>My Ticket</strong> and enter your registered WhatsApp or IC number to unlock your personal Entry QR Code. Online ticket sales close strictly on <strong>23 Jan 2027 at 10:00 PM</strong>.
+          After transferring via Touch 'n Go eWallet / DuitNow or Maybank QRPay and uploading your receipt, our treasury team manually verifies your payment within 24 hours. Once verified, open <strong>My Ticket</strong> on the home page and enter your registered WhatsApp or IC number to unlock your personal Entry QR Code. Online ticket sales close strictly on <strong>23 Jan 2027 at 10:00 PM</strong>.
         </p>
       </div>
 
@@ -665,7 +679,7 @@
       <div class="faq-item" data-topic="locker">
         <h4>🔐 Locker Service & Assignment (储物柜服务)</h4>
         <p>
-          Complimentary limited lockers (<strong>L1, L2, L3...</strong>) are assigned on a first-come, first-served basis when our gate crew scans your QR during check-in! <strong>Single ticket orders receive 1 locker</strong>, and <strong>Group Bundle (5 Pax) orders share 1 locker</strong> per group. Check your assigned Locker Number under <strong>My Ticket</strong> right after check-in or ask our gate crew.
+          Complimentary limited lockers (<strong>L1 to L10</strong>) are assigned on a first-come, first-served basis when our gate crew scans your QR during check-in! <strong>Single ticket orders receive 1 locker</strong>, and <strong>Group Bundle (5 Pax) orders share 1 locker</strong> per group. Once you finish using the locker, inform our crew so it can be released for the next participant.
         </p>
       </div>
 
@@ -710,7 +724,7 @@
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzcSQCqqD1CkjBiL7WIu1dNP8MyLj7TKQGhSio5C75bDfk9EN7fdAJglPIECyOlE9rZNA/exec";
 
     const EARLY_BIRD_DEADLINE = new Date('2026-12-23T23:59:59+08:00');
-    const FINAL_DEADLINE = new Date('2027-01-23T22:00:00+08:00'); // 23 Jan 2027, 10:00 PM
+    const FINAL_DEADLINE = new Date('2027-01-23T22:00:00+08:00');
 
     const now = new Date();
     const isEarlyBirdActive = now <= EARLY_BIRD_DEADLINE;
@@ -728,6 +742,26 @@
 
     const quantities = {};
     TICKET_PACKAGES.forEach(pkg => quantities[pkg.id] = 0);
+
+    // 视图切换：在主页面与独立隐藏式 FAQs 页面之间切换
+    function switchToFaqs() {
+      document.getElementById('main-page-view').style.display = 'none';
+      document.getElementById('faqs-page-view').style.display = 'block';
+      document.getElementById('nav-faqs-btn').classList.add('active-nav');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchToMain(anchorId) {
+      document.getElementById('faqs-page-view').style.display = 'none';
+      document.getElementById('main-page-view').style.display = 'block';
+      document.getElementById('nav-faqs-btn').classList.remove('active-nav');
+      if (anchorId) {
+        setTimeout(() => {
+          const el = document.querySelector(anchorId);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 50);
+      }
+    }
 
     function maskICClient(rawIc) {
       const clean = String(rawIc || "").trim();
@@ -827,7 +861,6 @@
     function renderAttendeeForms() {
       const container = document.getElementById('attendees-form-container');
       const slots = buildAttendeeSlots();
-      // 若数量未变则保留用户已填写内容
       if (renderedSlotCount === slots.length && container.children.length > 0) return;
       renderedSlotCount = slots.length;
       container.innerHTML = '';
@@ -911,7 +944,6 @@
         }
       }
 
-      // 校验紧急联络人
       const ecName = document.getElementById('ec-name').value.trim();
       const ecIc = document.getElementById('ec-ic').value.trim();
       const ecPhone = document.getElementById('ec-phone').value.trim();

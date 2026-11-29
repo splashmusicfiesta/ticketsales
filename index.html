@@ -40,40 +40,62 @@
       font-family: 'Montserrat', sans-serif;
     }
 
-    /* Header & Navigation */
+    /* Header & Navigation (XMUM Style with Mini Logo) */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(2, 62, 138, 0.95);
+      background: rgba(2, 62, 138, 0.96);
       backdrop-filter: blur(10px);
       color: white;
-      padding: 14px 5%;
+      padding: 10px 5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
+      gap: 12px;
     }
 
     .nav-brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 0.5px;
+      text-decoration: none;
       color: var(--duck-yellow);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.4px;
+      flex-shrink: 0;
+    }
+
+    .nav-mini-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: white;
+      padding: 2px;
+      border: 2px solid var(--duck-yellow);
     }
 
     nav {
       display: flex;
-      gap: 20px;
+      align-items: center;
+      gap: 18px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+
+    nav::-webkit-scrollbar {
+      display: none;
     }
 
     nav a {
       color: #FFFFFF;
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       transition: color 0.2s;
     }
@@ -82,8 +104,24 @@
       color: var(--duck-yellow);
     }
 
-    @media (max-width: 768px) {
-      nav { display: none; }
+    nav a.nav-ticket-btn {
+      background: var(--duck-yellow);
+      color: var(--deep-ocean);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 800;
+    }
+
+    @media (max-width: 640px) {
+      .nav-brand span {
+        display: none;
+      }
+      nav {
+        gap: 12px;
+      }
+      nav a {
+        font-size: 0.8rem;
+      }
     }
 
     /* Hero Section */
@@ -91,7 +129,7 @@
       background: linear-gradient(135deg, var(--deep-ocean) 0%, var(--primary-blue) 55%, var(--sky-cyan) 100%);
       color: white;
       text-align: center;
-      padding: 60px 20px 80px;
+      padding: 56px 20px 76px;
       position: relative;
       overflow: hidden;
     }
@@ -199,7 +237,8 @@
     .container {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 50px 20px;
+      padding: 55px 20px;
+      scroll-margin-top: 60px;
     }
 
     .section-title {
@@ -346,17 +385,18 @@
       font-weight: 700;
     }
 
-    /* Venue Layout Section (Auto-switches when image is added) */
+    /* Map Direction & Venue Layout Section */
     .layout-placeholder {
       background: linear-gradient(135deg, #E0F2FE 0%, #F0F9FF 100%);
       border: 2px dashed #7DD3FC;
       border-radius: 18px;
-      padding: 50px 24px;
+      padding: 40px 24px;
       text-align: center;
       color: var(--deep-ocean);
+      margin-bottom: 22px;
     }
 
-    .layout-placeholder .zones-preview {
+    .zones-preview {
       display: flex;
       justify-content: center;
       gap: 12px;
@@ -371,6 +411,48 @@
       font-size: 0.85rem;
       font-weight: 700;
       box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .map-action-bar {
+      background: #F8FAFC;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      text-align: left;
+    }
+
+    .map-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-map {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-blue);
+      color: white;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: background 0.2s;
+    }
+
+    .btn-map:hover {
+      background: var(--deep-ocean);
+    }
+
+    .btn-waze {
+      background: #05C8F7;
+      color: #0F172A;
     }
 
     /* Multi-step Booking Wizard */
@@ -734,30 +816,36 @@
     }
 
     .contact-links a {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       color: var(--duck-yellow);
       text-decoration: none;
-      padding: 10px 22px;
+      padding: 12px 24px;
       border-radius: 50px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+      transition: background 0.2s;
+    }
+
+    .contact-links a:hover {
+      background: rgba(255, 255, 255, 0.25);
     }
   </style>
 </head>
 <body>
 
-  <!-- Navigation Header -->
+  <!-- Navigation Header (With Mini Logo & XMUM-style Shortcuts) -->
   <header>
-    <div class="nav-brand">
-      <span>🦆 THE SPLASH MUSIC FIESTA 2027</span>
-    </div>
+    <a href="#about" class="nav-brand">
+      <img src="logo.png" alt="Logo" class="nav-mini-logo" onerror="this.style.display='none'">
+      <span>THE SPLASH MUSIC FIESTA</span>
+    </a>
     <nav>
       <a href="#about">About</a>
       <a href="#pricing">Pricing</a>
-      <a href="#tshirt-design">T-Shirt</a>
-      <a href="#venue-layout">Event Layout</a>
-      <a href="#book-now">Buy Tickets</a>
-      <a href="#contact">Contact</a>
+      <a href="#tshirt-design">T-Shirt Design</a>
+      <a href="#map-direction">Map Direction</a>
+      <a href="#book-now" class="nav-ticket-btn">Buy Tickets</a>
     </nav>
   </header>
 
@@ -858,11 +946,10 @@
 
   <!-- T-Shirt Design Section -->
   <section class="container" id="tshirt-design" style="padding-top:10px;">
-    <h2 class="section-title">Official Event T-Shirt</h2>
+    <h2 class="section-title">T-Shirt Design</h2>
     <p class="section-desc">Limited edition Splash Music Fiesta 2027 jersey design</p>
 
     <div class="showcase-card">
-      <!-- 请将衣服设计图保存为 tshirt-design.jpg 放在同一文件夹 -->
       <img src="tshirt-design.jpg" alt="Splash Music Fiesta 2027 Official T-Shirt Design" onerror="this.style.display='none'">
       <h4 style="color:var(--deep-ocean); font-size:1.1rem;">Splash Music Fiesta 2027 Official Jersey (Front & Back)</h4>
       <div class="size-pills">
@@ -877,13 +964,13 @@
     </div>
   </section>
 
-  <!-- Venue Location & Event Layout Section -->
-  <section class="container" id="venue-layout" style="padding-top:10px;">
-    <h2 class="section-title">Venue & Event Layout Map</h2>
-    <p class="section-desc">TAR UMT Pahang Branch – Sports Complex | Free-Standing & Carnival Zone Guide</p>
+  <!-- Map Direction & Event Layout Section -->
+  <section class="container" id="map-direction" style="padding-top:10px;">
+    <h2 class="section-title">Map Direction & Event Layout</h2>
+    <p class="section-desc">TAR UMT Pahang Branch – Sports Complex, Kuantan, Pahang</p>
 
     <div class="showcase-card">
-      <!-- 以后设计好场地布局图后，只需把图片命名为 venue-layout.jpg 放进文件夹，就会自动显示图片并隐藏下方的 Coming Soon 卡片！ -->
+      <!-- 以后画好场地平面图后，命名为 venue-layout.jpg 放进同一文件夹，会自动替换下方占位卡片 -->
       <img src="venue-layout.jpg" alt="Splash Music Fiesta 2027 Event Layout Map"
            onload="document.getElementById('layout-coming-soon').style.display='none';"
            onerror="this.style.display='none'; document.getElementById('layout-coming-soon').style.display='block';">
@@ -892,13 +979,25 @@
         <div style="font-size:2.4rem; margin-bottom:10px;">🗺️</div>
         <h3 style="margin-bottom:8px;">Event Floor Plan & Zone Map Coming Soon</h3>
         <p style="font-size:0.92rem; color:var(--text-muted); max-width:540px; margin:0 auto;">
-          Our team is finalizing the exact booth, stage, and water-play zone placements at <strong>TAR UMT Pahang Sports Complex</strong>. Stay tuned!
+          Our team is finalizing the exact booth, stage, and water-play zone placements inside <strong>TAR UMT Pahang Sports Complex</strong>.
         </p>
         <div class="zones-preview">
           <span class="zone-chip">🎤 Main Music Stage</span>
           <span class="zone-chip">🍔 Bazaar & Food Stalls</span>
           <span class="zone-chip">💦 Splash Water Arena</span>
           <span class="zone-chip">🎟️ Registration & Merch Booth</span>
+        </div>
+      </div>
+
+      <!-- Direct Navigation Links -->
+      <div class="map-action-bar">
+        <div>
+          <h4 style="color:var(--deep-ocean); font-size:1rem; margin-bottom:4px;">📍 TAR UMT Pahang Branch – Sports Complex</h4>
+          <p style="font-size:0.84rem; color:var(--text-muted);">Jalan IM 9/2, Bandar Indera Mahkota, 25200 Kuantan, Pahang</p>
+        </div>
+        <div class="map-btns">
+          <a href="https://www.google.com/maps/search/?api=1&query=TAR+UMT+Pahang+Branch+Kuantan" target="_blank" class="btn-map">🗺️ Open Google Maps</a>
+          <a href="https://waze.com/ul?q=TAR%20UMT%20Pahang%20Branch&navigate=yes" target="_blank" class="btn-map btn-waze">🚗 Open Waze</a>
         </div>
       </div>
     </div>
@@ -910,7 +1009,6 @@
     <p class="section-desc">Complete your booking in 4 simple steps</p>
 
     <div class="booking-wrapper">
-      <!-- Progress Bar -->
       <div class="step-indicator">
         <div class="step-item active" id="ind-1">1. Select Tickets</div>
         <div class="step-item" id="ind-2">2. Payment</div>
@@ -918,11 +1016,10 @@
         <div class="step-item" id="ind-4">4. E-Ticket</div>
       </div>
 
-      <!-- STEP 1: Select Tickets & Quantities -->
+      <!-- STEP 1 -->
       <div class="step-panel active" id="step-1">
         <div id="ticket-list-container"></div>
 
-        <!-- T-Shirt Size Selector (Auto appears when bundle/shirt > 0) -->
         <div class="size-selector-box" id="size-selector-box">
           <strong>👕 Select T-Shirt Size(s) for Your Order:</strong>
           <div class="size-grid" id="size-grid"></div>
@@ -937,7 +1034,7 @@
         </div>
       </div>
 
-      <!-- STEP 2: Payment & QR Codes -->
+      <!-- STEP 2 -->
       <div class="step-panel" id="step-2">
         <div class="timer-banner">
           ⚠️ Order session active. Please complete your transfer within: <span id="countdown-timer">10:00</span>
@@ -986,7 +1083,7 @@
         </div>
       </div>
 
-      <!-- STEP 3: Attendee Details & Receipt Upload -->
+      <!-- STEP 3 -->
       <div class="step-panel" id="step-3">
         <h3 style="color:var(--deep-ocean); margin-bottom:18px;">Attendee Details & Payment Proof</h3>
 
@@ -1022,7 +1119,7 @@
         </div>
       </div>
 
-      <!-- STEP 4: E-Ticket Confirmation -->
+      <!-- STEP 4 -->
       <div class="step-panel" id="step-4">
         <div style="text-align:center; margin-bottom:20px;">
           <h2 style="color:var(--success-green);">🎉 RESERVATION SUBMITTED!</h2>
@@ -1059,12 +1156,14 @@
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- Footer (WhatsApp & Instagram Links) -->
   <footer id="contact">
     <h3>Need Help? Contact the Organizing Committee</h3>
     <div class="contact-links">
-      <a href="https://wa.me/60123456789" target="_blank">💬 WhatsApp Us</a>
-      <a href="https://instagram.com/" target="_blank">📸 Instagram</a>
+      <!-- 请将 60123456789 换成筹委的真实 WhatsApp 号码（保留 60 开头） -->
+      <a href="https://wa.me/60123456789?text=Hi%20Splash%20Music%20Fiesta%20Committee,%20I%20have%20a%20question%20about%20tickets." target="_blank">💬 WhatsApp Us</a>
+      <!-- 请将下方链接换成你们活动的真实 Instagram 账号链接 -->
+      <a href="https://www.instagram.com/splashmusicfiesta/" target="_blank">📸 @splashmusicfiesta</a>
     </div>
     <p style="font-size:0.85rem; opacity:0.8;">© 2027 The Splash Music Fiesta | TAR UMT Pahang Branch. All Rights Reserved.</p>
   </footer>

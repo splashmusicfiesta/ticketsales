@@ -42,16 +42,16 @@
       width: 38px; height: 38px; border-radius: 50%; object-fit: contain; background: white; padding: 2px; border: 2px solid var(--duck-yellow);
     }
 
-    nav { display: flex; align-items: center; gap: 18px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+    nav { display: flex; align-items: center; gap: 16px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
     nav::-webkit-scrollbar { display: none; }
-    nav a { color: #FFFFFF; text-decoration: none; font-size: 0.86rem; font-weight: 600; transition: color 0.2s; }
+    nav a { color: #FFFFFF; text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: color 0.2s; }
     nav a:hover { color: var(--duck-yellow); }
     nav a.nav-ticket-btn { background: var(--duck-yellow); color: var(--deep-ocean); padding: 6px 14px; border-radius: 20px; font-weight: 800; }
 
-    @media (max-width: 640px) {
+    @media (max-width: 720px) {
       .nav-brand span { display: none; }
-      nav { gap: 12px; }
-      nav a { font-size: 0.8rem; }
+      nav { gap: 11px; }
+      nav a { font-size: 0.78rem; }
     }
 
     .hero {
@@ -159,9 +159,14 @@
     .eticket-header { background: linear-gradient(135deg, var(--deep-ocean), var(--primary-blue)); color: white; padding: 22px; text-align: center; }
     .eticket-header h3 { color: var(--duck-yellow); font-size: 1.25rem; }
     .eticket-body { padding: 24px; font-size: 0.92rem; }
-    .eticket-body p { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #E2E8F0; }
+    .eticket-body p { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #E2E8F0; gap: 12px; }
     .eticket-qr-area { text-align: center; padding: 20px; background: #F8FAFC; }
-    #ticket-qrcode { display: inline-block; padding: 10px; background: white; border-radius: 12px; border: 1px solid var(--border-color); }
+    .qr-box-holder { display: inline-block; padding: 10px; background: white; border-radius: 12px; border: 1px solid var(--border-color); }
+
+    /* My Ticket Search Box */
+    .lookup-bar { display: flex; gap: 10px; max-width: 540px; margin: 0 auto 24px; flex-wrap: wrap; }
+    .lookup-bar input { flex: 1; min-width: 220px; padding: 14px 16px; border: 2px solid var(--border-color); border-radius: 12px; font-size: 0.95rem; }
+    .lookup-bar input:focus { outline: none; border-color: var(--primary-blue); }
 
     footer { background: var(--deep-ocean); color: white; text-align: center; padding: 40px 20px; margin-top: 60px; }
     .contact-links { display: flex; justify-content: center; gap: 16px; margin: 18px 0 26px; flex-wrap: wrap; }
@@ -170,6 +175,7 @@
 </head>
 <body>
 
+  <!-- Header Navigation with My Ticket Shortcut -->
   <header>
     <a href="#about" class="nav-brand">
       <img src="logo.png" alt="Logo" class="nav-mini-logo" onerror="this.style.display='none'">
@@ -180,10 +186,12 @@
       <a href="#pricing">Pricing</a>
       <a href="#tshirt-design">T-Shirt Design</a>
       <a href="#map-direction">Map Direction</a>
+      <a href="#my-ticket">My Ticket</a>
       <a href="#book-now" class="nav-ticket-btn">Buy Tickets</a>
     </nav>
   </header>
 
+  <!-- Hero Section -->
   <section class="hero" id="about">
     <div class="hero-badge">TAR UMT PAHANG BRANCH PRESENTS</div>
     <img src="logo.png" alt="The Splash Music Fiesta 2027 Logo" class="hero-logo" onerror="this.style.display='none'">
@@ -205,6 +213,7 @@
     <a href="#book-now" class="btn-cta">GET YOUR TICKETS NOW 🎟️</a>
   </section>
 
+  <!-- Pricing Section -->
   <section class="container" id="pricing">
     <h2 class="section-title">Ticket Pricing & Bundle Tiers</h2>
     <p class="section-desc">Free-standing / Free-seating festival entry. Choose your ticket or save more with our Official T-Shirt Bundles!</p>
@@ -250,6 +259,7 @@
     </div>
   </section>
 
+  <!-- T-Shirt Design Section -->
   <section class="container" id="tshirt-design" style="padding-top:10px;">
     <h2 class="section-title">T-Shirt Design</h2>
     <p class="section-desc">Limited edition Splash Music Fiesta 2027 jersey design</p>
@@ -265,6 +275,7 @@
     </div>
   </section>
 
+  <!-- Map Direction Section -->
   <section class="container" id="map-direction" style="padding-top:10px;">
     <h2 class="section-title">Map Direction & Event Layout</h2>
     <p class="section-desc">TAR UMT Pahang Branch – Sports Complex, Kuantan, Pahang</p>
@@ -301,6 +312,7 @@
     </div>
   </section>
 
+  <!-- Online Ticket Reservation Section -->
   <section class="container" id="book-now">
     <h2 class="section-title">Online Ticket Reservation</h2>
     <p class="section-desc">Complete your booking in 4 simple steps</p>
@@ -416,7 +428,7 @@
       <div class="step-panel" id="step-4">
         <div style="text-align:center; margin-bottom:20px;">
           <h2 style="color:var(--success-green);">🎉 RESERVATION SUBMITTED!</h2>
-          <p style="color:var(--text-muted);">Your order has been recorded! Please screenshot and save your E-Ticket below.</p>
+          <p style="color:var(--text-muted);">Your order is saved! You can screenshot below or retrieve it anytime under <strong>My Ticket</strong>.</p>
         </div>
 
         <div class="eticket-card">
@@ -437,8 +449,8 @@
             <p><span>Venue:</span> <strong>TAR UMT Pahang Sports Complex</strong></p>
           </div>
           <div class="eticket-qr-area">
-            <div id="ticket-qrcode"></div>
-            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:10px;">Present this unique QR code & IC at the entrance counter</p>
+            <div id="ticket-qrcode" class="qr-box-holder"></div>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:10px;">Gate Crew Scan QR • Present with IC at Entrance</p>
           </div>
         </div>
 
@@ -449,6 +461,21 @@
     </div>
   </section>
 
+  <!-- My Ticket Lookup Section -->
+  <section class="container" id="my-ticket" style="padding-top:10px;">
+    <h2 class="section-title">My Ticket Lookup</h2>
+    <p class="section-desc">Forgot to screenshot your E-Ticket? Enter your registered WhatsApp Number or IC Number to retrieve your pass anytime.</p>
+
+    <div class="booking-wrapper" style="max-width:680px; margin:0 auto;">
+      <div class="lookup-bar">
+        <input type="text" id="lookup-input" placeholder="Enter WhatsApp No. (e.g. 0123456789) or IC No." onkeydown="if(event.key==='Enter') lookupMyTickets()">
+        <button class="btn-primary" id="btn-lookup" onclick="lookupMyTickets()">Find My Ticket 🔍</button>
+      </div>
+      <div id="lookup-results"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
   <footer id="contact">
     <h3>Need Help? Contact the Organizing Committee</h3>
     <div class="contact-links">
@@ -459,7 +486,7 @@
   </footer>
 
   <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw1KUAX7bMUU080o01rW4J2E8IAuZs9Qq7FulTOIdLspR9z8YNvzh8d7MD6s0lbCEDp8g/exec";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyGneSOxhvb_JF7fSg96GUc7iW1GLIeBesWnLtwx-2wxPCRDOltIWiEfrVkalnzIMj3RA/exec";
 
     const EARLY_BIRD_DEADLINE = new Date('2026-12-23T23:59:59+08:00');
     const FINAL_DEADLINE = new Date('2027-01-23T23:59:59+08:00');
@@ -640,27 +667,25 @@
       const sizesText = sizes.length > 0 ? sizes.join(', ') : '-';
 
       try {
-        if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.startsWith("https://")) {
-          const base64Data = await fileToBase64(receiptFile);
-          await fetch(GOOGLE_SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              ticketId: ticketId,
-              name: name,
-              ic: ic,
-              phone: phone,
-              email: email,
-              packageText: pkgText,
-              sizesText: sizesText,
-              totalPaid: totalPaid,
-              receiptBase64: base64Data,
-              receiptName: receiptFile.name,
-              receiptType: receiptFile.type
-            })
-          });
-        }
+        const base64Data = await fileToBase64(receiptFile);
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            ticketId: ticketId,
+            name: name,
+            ic: ic,
+            phone: phone,
+            email: email,
+            packageText: pkgText,
+            sizesText: sizesText,
+            totalPaid: totalPaid,
+            receiptBase64: base64Data,
+            receiptName: receiptFile.name,
+            receiptType: receiptFile.type
+          })
+        });
       } catch (err) {
         console.error('Upload error:', err);
       }
@@ -680,17 +705,88 @@
         document.getElementById('out-size-row').style.display = 'none';
       }
 
+      // QR 码直接指向官方大门检票核销网页
       const qrBox = document.getElementById('ticket-qrcode');
       qrBox.innerHTML = '';
+      const gateVerifyUrl = `${GOOGLE_SCRIPT_URL}?id=${encodeURIComponent(ticketId)}`;
       new QRCode(qrBox, {
-        text: `${ticketId} | ${name} | ${ic} | RM${totalPaid}`,
-        width: 140,
-        height: 140
+        text: gateVerifyUrl,
+        width: 150,
+        height: 150
       });
 
       submitBtn.disabled = false;
       submitBtn.innerText = 'Submit & Generate E-Ticket ✓';
       goToStep(4);
+    }
+
+    // My Ticket 实时云端找回功能
+    async function lookupMyTickets() {
+      const q = document.getElementById('lookup-input').value.trim();
+      const resultsBox = document.getElementById('lookup-results');
+      const btn = document.getElementById('btn-lookup');
+
+      if (!q) {
+        alert('Please enter your WhatsApp Number or IC Number.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerText = 'Searching... ⏳';
+      resultsBox.innerHTML = '<p style="text-align:center;color:var(--text-muted);">Checking official database...</p>';
+
+      try {
+        const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=lookup&query=${encodeURIComponent(q)}`);
+        const json = await res.json();
+
+        if (!json.tickets || json.tickets.length === 0) {
+          resultsBox.innerHTML = `
+            <div style="background:#FEF2F2; color:#B91C1C; padding:16px; border-radius:12px; text-align:center;">
+              No tickets found for <strong>${q}</strong>. Please check your WhatsApp or IC number and try again.
+            </div>
+          `;
+        } else {
+          resultsBox.innerHTML = '';
+          json.tickets.forEach((t, idx) => {
+            const qrId = `lookup-qr-${idx}`;
+            const card = document.createElement('div');
+            card.className = 'eticket-card';
+            card.innerHTML = `
+              <div class="eticket-header">
+                <h3>THE SPLASH MUSIC FIESTA 2027</h3>
+                <span style="font-size:0.8rem; letter-spacing:2px;">RETRIEVED E-TICKET</span>
+              </div>
+              <div class="eticket-body">
+                <p><span>Ticket ID:</span> <strong style="color:var(--primary-blue);">${t.ticketId}</strong></p>
+                <p><span>Name:</span> <strong>${t.name}</strong></p>
+                <p><span>IC No:</span> <strong>${t.ic}</strong></p>
+                <p><span>Package:</span> <strong style="text-align:right;max-width:60%;">${t.packageText}</strong></p>
+                <p><span>T-Shirt Size(s):</span> <strong>${t.sizesText}</strong></p>
+                <p><span>Total Paid:</span> <strong style="color:var(--success-green);">${t.totalPaid}</strong></p>
+                <p><span>Finance Check:</span> <strong>${t.paymentStatus}</strong></p>
+                <p><span>Gate Status:</span> <strong>${t.checkinStatus}</strong></p>
+              </div>
+              <div class="eticket-qr-area">
+                <div id="${qrId}" class="qr-box-holder"></div>
+                <p style="font-size:0.8rem; color:var(--text-muted); margin-top:10px;">Gate Crew Scan QR • Present with IC at Entrance</p>
+              </div>
+            `;
+            resultsBox.appendChild(card);
+
+            const gateVerifyUrl = `${GOOGLE_SCRIPT_URL}?id=${encodeURIComponent(t.ticketId)}`;
+            new QRCode(document.getElementById(qrId), {
+              text: gateVerifyUrl,
+              width: 150,
+              height: 150
+            });
+          });
+        }
+      } catch (err) {
+        resultsBox.innerHTML = `<p style="color:#B91C1C; text-align:center;">Connection error. Please try again in a moment.</p>`;
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Find My Ticket 🔍';
+      }
     }
 
     renderTicketList();

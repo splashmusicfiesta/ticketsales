@@ -214,6 +214,9 @@
     .attendee-card.lead-card {
       background: #F0F9FF; border-color: var(--primary-blue);
     }
+    .attendee-card.emergency-card {
+      background: #FFFBEB; border-color: #F59E0B;
+    }
     .attendee-card-header {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
       border-bottom: 1px solid #E2E8F0; padding-bottom: 10px; margin-bottom: 14px;
@@ -222,9 +225,9 @@
       background: var(--deep-ocean); color: var(--duck-yellow); font-size: 0.78rem; font-weight: 800;
       padding: 4px 12px; border-radius: 20px;
     }
-    .attendee-badge.group-tag {
-      background: #7E22CE; color: #FFFFFF;
-    }
+    .attendee-badge.group-tag { background: #7E22CE; color: #FFFFFF; }
+    .attendee-badge.ec-tag { background: #D97706; color: #FFFFFF; }
+
     .form-grid-2 {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;
     }
@@ -251,14 +254,46 @@
     .eticket-qr-area { text-align: center; padding: 18px; background: #F8FAFC; }
     .qr-box-holder { display: inline-block; padding: 10px; background: white; border-radius: 12px; border: 1px solid var(--border-color); }
 
-    /* 未审核锁定提示框 */
     .qr-locked-box {
       background: #FFFBEB; border: 2px dashed #F59E0B; border-radius: 14px; padding: 18px 14px; color: #92400E;
     }
 
+    /* 电子票手环与衣服领取提示条 */
+    .redemption-guide-box {
+      background: #FEF2F2; border: 1.5px solid #FECACA; border-radius: 12px;
+      padding: 12px; margin-top: 14px; text-align: left; font-size: 0.8rem; color: #7F1D1D;
+    }
+    .redemption-guide-box strong { color: #991B1B; }
+
     .lookup-bar { display: flex; gap: 10px; max-width: 540px; margin: 0 auto 24px; flex-wrap: wrap; }
     .lookup-bar input { flex: 1; min-width: 220px; padding: 14px 16px; border: 2px solid var(--border-color); border-radius: 12px; font-size: 0.95rem; }
     .lookup-bar input:focus { outline: none; border-color: var(--primary-blue); }
+
+    /* FAQs Help Center 样式 */
+    .faq-hero-box {
+      background: linear-gradient(135deg, var(--deep-ocean), var(--primary-blue));
+      color: white; border-radius: 22px; padding: 36px 24px; text-align: center; margin-bottom: 24px;
+    }
+    .faq-hero-box h2 { color: var(--duck-yellow); font-size: 1.9rem; margin-bottom: 8px; }
+    .faq-topic-pills {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 18px;
+    }
+    .faq-pill-btn {
+      background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.35);
+      color: white; padding: 8px 16px; border-radius: 50px; font-size: 0.85rem; font-weight: 700;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .faq-pill-btn:hover, .faq-pill-btn.active {
+      background: var(--duck-yellow); color: var(--deep-ocean); border-color: var(--duck-yellow);
+    }
+    .faq-list { display: flex; flex-direction: column; gap: 14px; }
+    .faq-item {
+      background: white; border: 1.5px solid var(--border-color); border-radius: 16px; padding: 20px 22px;
+      transition: border-color 0.2s;
+    }
+    .faq-item.highlight-topic { border-color: var(--primary-blue); background: #F0F9FF; }
+    .faq-item h4 { color: var(--deep-ocean); font-size: 1.02rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .faq-item p { font-size: 0.9rem; color: var(--text-dark); line-height: 1.6; }
 
     footer { background: var(--deep-ocean); color: white; text-align: center; padding: 44px 20px; margin-top: 60px; }
     .contact-links { display: flex; justify-content: center; gap: 16px; margin: 20px 0 28px; flex-wrap: wrap; }
@@ -282,13 +317,14 @@
     <div class="splash-loader"><div class="splash-loader-bar"></div></div>
   </div>
 
+  <!-- 顶部导航栏：About 已改为 FAQs -->
   <header>
-    <a href="#about" class="nav-brand">
+    <a href="#top-hero" class="nav-brand">
       <img src="logo.png" alt="Logo" class="nav-mini-logo" onerror="this.style.display='none'">
       <span>THE SPLASH MUSIC FIESTA</span>
     </a>
     <nav>
-      <a href="#about">About</a>
+      <a href="#faqs">FAQs</a>
       <a href="#pricing">Pricing</a>
       <a href="#tshirt-design">T-Shirt Design</a>
       <a href="#map-direction">Map Direction</a>
@@ -297,7 +333,7 @@
     </nav>
   </header>
 
-  <section class="hero" id="about">
+  <section class="hero" id="top-hero">
     <div class="hero-badge">TAR UMT PAHANG BRANCH PRESENTS</div>
     <img src="logo.png" alt="The Splash Music Fiesta 2027 Logo" class="hero-logo" onerror="this.style.display='none'">
     <h1>THE SPLASH MUSIC FIESTA 2027</h1>
@@ -305,7 +341,7 @@
 
     <div class="event-meta">
       <div class="meta-pill">📅 23rd January 2027 (Saturday)</div>
-      <div class="meta-pill">⏰ 3:00 PM – 10:00 PM</div>
+      <div class="meta-pill">⏰ 2:00 PM – 10:00 PM</div>
       <div class="meta-pill">📍 TAR UMT Pahang Branch – Sports Complex</div>
     </div>
 
@@ -318,6 +354,7 @@
     <a href="#book-now" class="btn-cta">GET YOUR TICKETS NOW 🎟️</a>
   </section>
 
+  <!-- 玩水区安全警告通知 -->
   <div class="safety-alert-wrapper">
     <div class="safety-alert-card">
       <div class="safety-alert-header">
@@ -337,9 +374,10 @@
     </div>
   </div>
 
+  <!-- Pricing Section -->
   <section class="container" id="pricing">
     <h2 class="section-title">Ticket Pricing & Bundle Tiers</h2>
-    <p class="section-desc">Free-standing / Free-seating festival entry. Official E-Ticket QR unlocks once receipt is verified!</p>
+    <p class="section-desc">Event Time: 2:00 PM – 10:00 PM | Online ticketing closes strictly on 23 Jan 2027 at 10:00 PM.</p>
 
     <div class="pricing-grid">
       <div class="price-card featured">
@@ -354,7 +392,7 @@
         <h3>Normal / Walk-In</h3>
         <div class="price-row"><span>Standard Pass:</span><strong>RM 22</strong></div>
         <div class="price-row"><span>Pass + Official T-Shirt:</span><strong>RM 57</strong></div>
-        <div class="deadline-note" style="background:#F0F9FF; color:#0369A1;">Sales until: 23 Jan 2027, 11:59 PM</div>
+        <div class="deadline-note" style="background:#F0F9FF; color:#0369A1;">Sales until: 23 Jan 2027, 10:00 PM</div>
       </div>
 
       <div class="price-card featured">
@@ -362,7 +400,7 @@
         <h3>Group Bundle (5 Pax)</h3>
         <div class="price-row"><span>5 Passes (RM 18/pax):</span><strong>RM 90</strong></div>
         <div class="price-row"><span>5 Passes + 5 T-Shirts (RM 48/pax):</span><strong>RM 240</strong></div>
-        <div class="deadline-note" style="background:#F0F9FF; color:#0369A1;">Sales until: 23 Jan 2027, 11:59 PM</div>
+        <div class="deadline-note" style="background:#F0F9FF; color:#0369A1;">Sales until: 23 Jan 2027, 10:00 PM</div>
       </div>
 
       <div class="price-card">
@@ -375,13 +413,14 @@
     <div class="disclaimer-box">
       <strong>⚠️ Important Notes:</strong>
       <ol>
-        <li>This event is a <strong>free-standing & free-seating</strong> carnival. For Group Bookings (5 Pax), each member fills in their own real IC & WhatsApp so everyone gets an individual pass!</li>
-        <li>To prevent fake receipts, your <strong>Entry QR Code unlocks automatically under "My Ticket"</strong> once our finance team verifies your payment receipt (usually within 24 hours).</li>
-        <li>Early Bird ends on <strong>23rd Dec 2026, 11:59 PM</strong>. Normal & Group sales end on <strong>23rd Jan 2027, 11:59 PM</strong>.</li>
+        <li>This event is a <strong>free-standing & free-seating</strong> carnival (2:00 PM – 10:00 PM). Online sales end on <strong>23rd January 2027 at 10:00 PM</strong>.</li>
+        <li><strong>Wristband Rule:</strong> Once our gate crew scans your QR and puts on your wristband, <strong>DO NOT remove or tear it</strong>. Any removed or damaged wristband becomes <strong>immediately invalid & void</strong>.</li>
+        <li>Your <strong>Entry QR Code unlocks automatically under "My Ticket"</strong> once our finance team verifies your payment receipt.</li>
       </ol>
     </div>
   </section>
 
+  <!-- T-Shirt Design Section -->
   <section class="container" id="tshirt-design" style="padding-top:10px;">
     <h2 class="section-title">T-Shirt Design</h2>
     <p class="section-desc">Limited edition Splash Music Fiesta 2027 jersey design</p>
@@ -397,6 +436,7 @@
     </div>
   </section>
 
+  <!-- Map Direction Section -->
   <section class="container" id="map-direction" style="padding-top:10px;">
     <h2 class="section-title">Map Direction & Event Layout</h2>
     <p class="section-desc">TAR UMT Pahang Branch – Sports Complex, Kuantan, Pahang</p>
@@ -433,6 +473,7 @@
     </div>
   </section>
 
+  <!-- Online Ticket Reservation Section（新流程：1.选票 -> 2.填资料+紧急联络人 -> 3.扫码付款 -> 4.状态页） -->
   <section class="container" id="book-now">
     <h2 class="section-title">Online Ticket Reservation</h2>
     <p class="section-desc">Complete your booking in 4 simple steps</p>
@@ -440,11 +481,12 @@
     <div class="booking-wrapper">
       <div class="step-indicator">
         <div class="step-item active" id="ind-1">1. Select Tickets</div>
-        <div class="step-item" id="ind-2">2. Payment</div>
-        <div class="step-item" id="ind-3">3. Attendee Details</div>
+        <div class="step-item" id="ind-2">2. Details & Emergency</div>
+        <div class="step-item" id="ind-3">3. Payment & Receipt</div>
         <div class="step-item" id="ind-4">4. Verification Status</div>
       </div>
 
+      <!-- Step 1: 选票 -->
       <div class="step-panel active" id="step-1">
         <div id="ticket-list-container"></div>
 
@@ -453,11 +495,54 @@
             <div style="font-size:0.88rem; opacity:0.85;">Selected Items: <span id="summary-items">None</span></div>
             <div class="total-amount">Total: RM <span id="summary-total">0</span></div>
           </div>
-          <button class="btn-cta" onclick="goToStep(2)" style="padding:14px 28px; font-size:0.95rem;">Proceed to Payment →</button>
+          <button class="btn-cta" onclick="goToStep(2)" style="padding:14px 28px; font-size:0.95rem;">Next: Enter Details →</button>
         </div>
       </div>
 
+      <!-- Step 2: 付钱前先填参加者资料 + 紧急联络人资料 -->
       <div class="step-panel" id="step-2">
+        <h3 style="color:var(--deep-ocean); margin-bottom:6px;">Step 2: Attendee & Emergency Contact Details</h3>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:20px;">
+          Please fill in each participant's real details and an Emergency Contact before proceeding to payment. (IC numbers are masked as ****XXXX on public E-Tickets for your privacy.)
+        </p>
+
+        <!-- 动态生成的单人/多人填表容器 -->
+        <div id="attendees-form-container"></div>
+
+        <!-- 紧急联络人填写卡片 -->
+        <div class="attendee-card emergency-card">
+          <div class="attendee-card-header">
+            <span class="attendee-badge ec-tag">🚨 Emergency Contact (紧急联络人) *</span>
+            <strong style="font-size:0.84rem; color:#B45309;">Required for Water-Play Safety</strong>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Emergency Contact Name *</label>
+              <input type="text" id="ec-name" placeholder="e.g. Parent / Guardian / Next of Kin" required>
+            </div>
+            <div class="form-group">
+              <label>Emergency Contact IC Number *</label>
+              <input type="text" id="ec-ic" placeholder="e.g. 750412065678" required>
+            </div>
+            <div class="form-group">
+              <label>Emergency Contact Phone *</label>
+              <input type="tel" id="ec-phone" placeholder="e.g. 012-9876543" required>
+            </div>
+            <div class="form-group">
+              <label>Emergency Contact Email *</label>
+              <input type="email" id="ec-email" placeholder="e.g. guardian@email.com" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-secondary" onclick="goToStep(1)">← Back</button>
+          <button class="btn-primary" onclick="goToStep(3)">Proceed to Payment →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: 扫码付款 + 上传收据 + 提交 -->
+      <div class="step-panel" id="step-3">
         <div class="timer-banner">
           ⚠️ Order session active. Please complete your transfer within: <span id="countdown-timer">10:00</span>
         </div>
@@ -465,6 +550,7 @@
         <div style="background:#F0F9FF; padding:18px; border-radius:14px; margin-bottom:20px;">
           <p><strong>Order Summary:</strong> <span id="pay-items">-</span></p>
           <p><strong>Total Passes / Items:</strong> <span id="pay-pax-count">0</span></p>
+          <p><strong>Emergency Contact:</strong> <span id="pay-ec-summary">-</span></p>
           <p style="font-size:1.25rem; color:var(--deep-ocean); margin-top:6px;"><strong>Total Amount Due: RM <span id="pay-total">0</span></strong></p>
         </div>
 
@@ -487,38 +573,24 @@
           </div>
         </div>
 
-        <div class="tnc-box">
-          <h4>Terms & Conditions</h4>
-          <p>1. All tickets and merchandise purchased are strictly non-refundable.</p>
-          <p>2. Fake or altered receipts will be permanently rejected and blacklisted.</p>
-          <p>3. Official Entry QR codes will be released under "My Ticket" once finance verification is completed.</p>
-          <p>4. All participants must strictly obey the Water-Play Safety Notice (Age & Height restrictions).</p>
-          <label style="display:flex; align-items:center; gap:8px; margin-top:12px; color:var(--text-dark); font-weight:700; cursor:pointer;">
-            <input type="checkbox" id="agree-tnc" style="width:18px; height:18px;">
-            I have completed the transfer and agree to the Terms & Conditions and Safety Rules.
-          </label>
-        </div>
-
-        <div class="btn-row">
-          <button class="btn-secondary" onclick="goToStep(1)">← Back</button>
-          <button class="btn-primary" onclick="goToStep(3)">I Have Paid, Enter Details →</button>
-        </div>
-      </div>
-
-      <div class="step-panel" id="step-3">
-        <h3 style="color:var(--deep-ocean); margin-bottom:6px;">Individual Attendee Details & Payment Proof</h3>
-        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:20px;">
-          Please enter valid IC numbers (12 digits) and WhatsApp numbers so each person can unlock their personal E-Ticket once verified!
-        </p>
-
-        <div id="attendees-form-container"></div>
-
-        <div style="background:#FFFBEB; border:1.5px solid #FDE68A; padding:18px; border-radius:14px; margin-top:10px;">
+        <div style="background:#FFFBEB; border:1.5px solid #FDE68A; padding:18px; border-radius:14px; margin-top:16px;">
           <div class="form-group" style="margin-bottom:0;">
             <label>Upload Official Bank / eWallet Payment Receipt (Screenshot / PDF, Max 6MB) *</label>
             <input type="file" id="inp-receipt" accept="image/*,.pdf" required>
-            <small style="color:#78350F;">*Our treasury team will manually verify this receipt before activating your Entry QR Code.</small>
+            <small style="color:#78350F;">*Our treasury team will verify this receipt before unlocking your Entry QR Code.</small>
           </div>
+        </div>
+
+        <div class="tnc-box">
+          <h4>Terms & Conditions</h4>
+          <p>1. All tickets and merchandise purchased are strictly non-refundable.</p>
+          <p>2. <strong>Wristband Policy:</strong> Once fastened on your wrist by our gate crew, removing or tearing the wristband renders it <strong>invalid & void</strong>.</p>
+          <p>3. Official Entry QR codes will unlock under "My Ticket" once finance verification is completed.</p>
+          <p>4. All participants must strictly obey the Water-Play Safety Notice (Age & Height restrictions).</p>
+          <label style="display:flex; align-items:center; gap:8px; margin-top:12px; color:var(--text-dark); font-weight:700; cursor:pointer;">
+            <input type="checkbox" id="agree-tnc" style="width:18px; height:18px;">
+            I have completed the transfer and agree to the Terms & Conditions, Wristband Policy, and Safety Rules.
+          </label>
         </div>
 
         <div class="btn-row">
@@ -527,11 +599,12 @@
         </div>
       </div>
 
+      <!-- Step 4: 等待财务审核凭证（IC 脱敏 + 领取指南 + 手环作废警告） -->
       <div class="step-panel" id="step-4">
         <div style="text-align:center; margin-bottom:20px; background:#FFFBEB; border:1.5px solid #FCD34D; padding:20px; border-radius:16px;">
           <h2 style="color:#B45309; margin-bottom:6px;">⏳ ORDER SUBMITTED — PENDING VERIFICATION</h2>
           <p style="color:#78350F; font-size:0.94rem;">
-            Your payment receipt has been sent to our treasury team! To prevent fake receipts, your <strong>Entry QR Code</strong> is currently locked and will unlock automatically under <strong>My Ticket</strong> once verified.
+            Your payment receipt has been sent to our treasury team! Your <strong>Entry QR Code</strong> will unlock automatically under <strong>My Ticket</strong> once verified.
           </p>
         </div>
 
@@ -544,9 +617,10 @@
     </div>
   </section>
 
+  <!-- My Ticket Lookup Section（IC 脱敏 + QR + 领取手环衣服详情 + Locker号） -->
   <section class="container" id="my-ticket" style="padding-top:10px;">
     <h2 class="section-title">My Ticket Lookup</h2>
-    <p class="section-desc">Enter your registered WhatsApp Number or IC Number to check verification status & unlock your Entry QR.</p>
+    <p class="section-desc">Enter your registered WhatsApp Number or IC Number to check verification status, Entry QR, and Locker assignment.</p>
 
     <div class="booking-wrapper" style="max-width:740px; margin:0 auto;">
       <div class="lookup-bar">
@@ -557,6 +631,61 @@
     </div>
   </section>
 
+  <!-- FAQs Help Center Section -->
+  <section class="container" id="faqs" style="padding-top:10px;">
+    <div class="faq-hero-box">
+      <h2>Hi, How can we help? 👋</h2>
+      <p style="opacity:0.9; font-size:0.95rem;">Quick answers for The Splash Music Fiesta 2027 (23 Jan 2027, 2:00 PM – 10:00 PM)</p>
+      <div class="faq-topic-pills">
+        <button class="faq-pill-btn active" onclick="filterFaq('all', this)">All Topics</button>
+        <button class="faq-pill-btn" onclick="filterFaq('payment', this)">💳 Payment & Verification</button>
+        <button class="faq-pill-btn" onclick="filterFaq('wristband', this)">🎟️ Wristband & T-Shirt</button>
+        <button class="faq-pill-btn" onclick="filterFaq('locker', this)">🔐 Locker Service</button>
+        <button class="faq-pill-btn" onclick="filterFaq('carpark', this)">🚗 Carpark</button>
+        <button class="faq-pill-btn" onclick="filterFaq('lostfound', this)">🔍 Lost & Found</button>
+      </div>
+    </div>
+
+    <div class="faq-list" id="faq-list">
+      <div class="faq-item" data-topic="payment">
+        <h4>💳 Payment & E-Ticket Verification (付费与审核问题)</h4>
+        <p>
+          After transferring via Touch 'n Go eWallet / DuitNow or Maybank QRPay and uploading your receipt, our treasury team manually verifies your payment within 24 hours. Once verified, open <strong>My Ticket</strong> and enter your registered WhatsApp or IC number to unlock your personal Entry QR Code. Online ticket sales close strictly on <strong>23 Jan 2027 at 10:00 PM</strong>.
+        </p>
+      </div>
+
+      <div class="faq-item" data-topic="wristband">
+        <h4>🎟️ Wristband & T-Shirt Redemption (领取手环与衣服详情)</h4>
+        <p>
+          Present your unlocked <strong>Personal Entry QR Code</strong> together with your physical <strong>MyKad / TAR UMT Student ID</strong> at the Registration Counter (opens from 2:00 PM). Our gate crew will scan your QR, distribute your Official T-Shirt (if bundled), and <strong>fasten the event wristband directly onto your wrist</strong>.<br>
+          <strong style="color:#B91C1C;">⚠️ STRICT RULE: Once the wristband is fastened on your wrist, DO NOT take it off or tear it. Any removed or damaged wristband becomes immediately invalid & void!</strong>
+        </p>
+      </div>
+
+      <div class="faq-item" data-topic="locker">
+        <h4>🔐 Locker Service & Assignment (储物柜服务)</h4>
+        <p>
+          Complimentary limited lockers (<strong>L1, L2, L3...</strong>) are assigned on a first-come, first-served basis when our gate crew scans your QR during check-in! <strong>Single ticket orders receive 1 locker</strong>, and <strong>Group Bundle (5 Pax) orders share 1 locker</strong> per group. Check your assigned Locker Number under <strong>My Ticket</strong> right after check-in or ask our gate crew.
+        </p>
+      </div>
+
+      <div class="faq-item" data-topic="carpark">
+        <h4>🚗 Carpark Information (停车场指引)</h4>
+        <p>
+          Visitors and students may park at the designated <strong>TAR UMT Pahang Branch campus parking bays</strong> near the Sports Complex (Block D / Main Campus parking area). Please follow campus security signage and avoid blocking emergency lanes.
+        </p>
+      </div>
+
+      <div class="faq-item" data-topic="lostfound">
+        <h4>🔍 Lost & Found (失物招领)</h4>
+        <p>
+          Found or misplaced an item during the fiesta? Please head directly to the <strong>Registration & Information Booth</strong> next to the main entrance of TAR UMT Pahang Sports Complex, or message our committee immediately via WhatsApp (<strong>012-5686697</strong>).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
   <footer id="contact">
     <h3>Need Help? Contact the Organizing Committee</h3>
     <div class="contact-links">
@@ -581,7 +710,7 @@
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzcSQCqqD1CkjBiL7WIu1dNP8MyLj7TKQGhSio5C75bDfk9EN7fdAJglPIECyOlE9rZNA/exec";
 
     const EARLY_BIRD_DEADLINE = new Date('2026-12-23T23:59:59+08:00');
-    const FINAL_DEADLINE = new Date('2027-01-23T23:59:59+08:00');
+    const FINAL_DEADLINE = new Date('2027-01-23T22:00:00+08:00'); // 23 Jan 2027, 10:00 PM
 
     const now = new Date();
     const isEarlyBirdActive = now <= EARLY_BIRD_DEADLINE;
@@ -590,15 +719,34 @@
     const TICKET_PACKAGES = [
       { id: 'eb_ticket', name: 'Early Bird Ticket (1 Pax)', desc: 'Standard festival entry • Ends 23 Dec 2026, 11:59 PM', price: 15, slots: 1, hasShirt: false, colorType: 'earlybird', active: isEarlyBirdActive && !isSalesClosed },
       { id: 'eb_bundle', name: 'Early Bird + Official T-Shirt (1 Pax)', desc: '1 Entry Pass + 1 Event T-Shirt • Ends 23 Dec 2026, 11:59 PM', price: 45, slots: 1, hasShirt: true, colorType: 'earlybird', active: isEarlyBirdActive && !isSalesClosed },
-      { id: 'norm_ticket', name: 'Normal / Walk-In Ticket (1 Pax)', desc: 'Standard festival entry • Available until 23 Jan 2027', price: 22, slots: 1, hasShirt: false, colorType: 'normal', active: !isSalesClosed },
-      { id: 'norm_bundle', name: 'Normal Ticket + Official T-Shirt (1 Pax)', desc: '1 Entry Pass + 1 Event T-Shirt • Available until 23 Jan 2027', price: 57, slots: 1, hasShirt: true, colorType: 'normal', active: !isSalesClosed },
-      { id: 'group_ticket', name: 'Group of 5 Tickets (RM 18 / Pax)', desc: '5 Individual Entry Passes • Available until 23 Jan 2027', price: 90, slots: 5, hasShirt: false, colorType: 'group', active: !isSalesClosed },
-      { id: 'group_bundle', name: 'Group of 5 + 5 T-Shirts (RM 48 / Pax)', desc: '5 Individual Passes + 5 T-Shirts • Available until 23 Jan 2027', price: 240, slots: 5, hasShirt: true, colorType: 'group', active: !isSalesClosed },
+      { id: 'norm_ticket', name: 'Normal / Walk-In Ticket (1 Pax)', desc: 'Standard festival entry • Available until 23 Jan 2027, 10:00 PM', price: 22, slots: 1, hasShirt: false, colorType: 'normal', active: !isSalesClosed },
+      { id: 'norm_bundle', name: 'Normal Ticket + Official T-Shirt (1 Pax)', desc: '1 Entry Pass + 1 Event T-Shirt • Available until 23 Jan 2027, 10:00 PM', price: 57, slots: 1, hasShirt: true, colorType: 'normal', active: !isSalesClosed },
+      { id: 'group_ticket', name: 'Group of 5 Tickets (RM 18 / Pax)', desc: '5 Individual Entry Passes • Available until 23 Jan 2027, 10:00 PM', price: 90, slots: 5, hasShirt: false, colorType: 'group', active: !isSalesClosed },
+      { id: 'group_bundle', name: 'Group of 5 + 5 T-Shirts (RM 48 / Pax)', desc: '5 Individual Passes + 5 T-Shirts • Available until 23 Jan 2027, 10:00 PM', price: 240, slots: 5, hasShirt: true, colorType: 'group', active: !isSalesClosed },
       { id: 'shirt_only', name: 'Official Event T-Shirt Only (Add-On)', desc: 'Standalone merchandise (No entry ticket included)', price: 40, slots: 1, hasShirt: true, colorType: 'normal', active: !isSalesClosed }
     ];
 
     const quantities = {};
     TICKET_PACKAGES.forEach(pkg => quantities[pkg.id] = 0);
+
+    function maskICClient(rawIc) {
+      const clean = String(rawIc || "").trim();
+      if (clean.length <= 4) return clean;
+      return "*".repeat(clean.length - 4) + clean.slice(-4);
+    }
+
+    function filterFaq(topic, btnEl) {
+      document.querySelectorAll('.faq-pill-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.querySelectorAll('.faq-item').forEach(item => {
+        if (topic === 'all' || item.dataset.topic === topic) {
+          item.style.display = 'block';
+          item.classList.toggle('highlight-topic', topic !== 'all');
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
 
     function renderTicketList() {
       const container = document.getElementById('ticket-list-container');
@@ -608,7 +756,7 @@
         container.innerHTML = `
           <div style="background:#FEF2F2; border:2px solid #FECACA; color:#991B1B; padding:28px 20px; border-radius:16px; text-align:center; margin-bottom:16px;">
             <h3 style="margin-bottom:8px; font-size:1.25rem;">🚫 TICKET SALES CLOSED</h3>
-            <p style="font-size:0.95rem;">The Splash Music Fiesta 2027 online ticketing has officially ended. Thank you for your support!</p>
+            <p style="font-size:0.95rem;">The Splash Music Fiesta 2027 online ticketing closed on 23 Jan 2027 at 10:00 PM. Thank you for your support!</p>
           </div>
         `;
         document.querySelector('#step-1 .summary-bar').style.display = 'none';
@@ -675,9 +823,13 @@
       document.getElementById('summary-items').innerText = itemLabels.length > 0 ? itemLabels.join(', ') : 'None';
     }
 
+    let renderedSlotCount = -1;
     function renderAttendeeForms() {
       const container = document.getElementById('attendees-form-container');
       const slots = buildAttendeeSlots();
+      // 若数量未变则保留用户已填写内容
+      if (renderedSlotCount === slots.length && container.children.length > 0) return;
+      renderedSlotCount = slots.length;
       container.innerHTML = '';
 
       slots.forEach((slot, idx) => {
@@ -734,6 +886,46 @@
       });
     }
 
+    function validateDetailsStep() {
+      const cards = Array.from(document.querySelectorAll('.attendee-card[data-pkg-name]'));
+      if (cards.length === 0) return false;
+
+      const leadName = cards[0].querySelector('.att-name').value.trim();
+      const leadEmail = cards[0].querySelector('.att-email').value.trim();
+      if (!leadName || !leadEmail || !leadEmail.includes('@')) {
+        alert('Please fill in a valid Full Name and Email for Attendee #1 (Main Buyer).');
+        return false;
+      }
+
+      for (let i = 0; i < cards.length; i++) {
+        const c = cards[i];
+        const name = c.querySelector('.att-name').value.trim();
+        const ic = c.querySelector('.att-ic').value.trim();
+        const phone = c.querySelector('.att-phone').value.trim();
+        const cleanIc = ic.replace(/[-\s]/g, '');
+        const cleanPhone = phone.replace(/[-\s+]/g, '');
+
+        if (name.length < 2 || cleanIc.length < 6 || cleanPhone.length < 9 || !/^\d+$/.test(cleanPhone)) {
+          alert(`Please enter a valid Name, IC/Passport (min 6 chars), and numeric WhatsApp Number (9-12 digits) for Attendee #${i + 1}.`);
+          return false;
+        }
+      }
+
+      // 校验紧急联络人
+      const ecName = document.getElementById('ec-name').value.trim();
+      const ecIc = document.getElementById('ec-ic').value.trim();
+      const ecPhone = document.getElementById('ec-phone').value.trim();
+      const ecEmail = document.getElementById('ec-email').value.trim();
+      const cleanEcPhone = ecPhone.replace(/[-\s+]/g, '');
+
+      if (ecName.length < 2 || ecIc.replace(/[-\s]/g, '').length < 6 || cleanEcPhone.length < 9 || !/^\d+$/.test(cleanEcPhone) || !ecEmail.includes('@')) {
+        alert('Please complete all Emergency Contact fields (Name, IC Number, valid Phone Number, and Email) before proceeding to payment.');
+        return false;
+      }
+
+      return true;
+    }
+
     let timerInterval = null;
     function startTimer() {
       clearInterval(timerInterval);
@@ -757,17 +949,15 @@
 
       if (stepNum === 2) {
         if (total <= 0) { alert('Please select at least 1 ticket or item before proceeding.'); return; }
-        document.getElementById('pay-items').innerText = document.getElementById('summary-items').innerText;
-        document.getElementById('pay-pax-count').innerText = `${slots.length} Individual Pass(es)`;
-        document.getElementById('pay-total').innerText = total;
-        startTimer();
+        renderAttendeeForms();
       }
       if (stepNum === 3) {
-        if (!document.getElementById('agree-tnc').checked) {
-          alert('Please tick the checkbox confirming your transfer, Terms & Conditions, and Safety Rules.');
-          return;
-        }
-        renderAttendeeForms();
+        if (!validateDetailsStep()) return;
+        document.getElementById('pay-items').innerText = document.getElementById('summary-items').innerText;
+        document.getElementById('pay-pax-count').innerText = `${slots.length} Individual Pass(es)`;
+        document.getElementById('pay-ec-summary').innerText = `${document.getElementById('ec-name').value.trim()} (${document.getElementById('ec-phone').value.trim()})`;
+        document.getElementById('pay-total').innerText = total;
+        startTimer();
       }
 
       for (let i = 1; i <= 4; i++) {
@@ -790,10 +980,22 @@
       });
     }
 
-    async function submitBooking() {
-      const cards = Array.from(document.querySelectorAll('.attendee-card'));
-      const receiptFile = document.getElementById('inp-receipt').files[0];
+    const REDEMPTION_GUIDE_HTML = `
+      <div class="redemption-guide-box">
+        <strong>🎟️ Wristband & T-Shirt Redemption Guide:</strong><br>
+        1. Show your unlocked QR & physical IC/Student ID at the Registration Counter (from 2:00 PM).<br>
+        2. Our gate crew will scan your QR, issue your T-Shirt (if bundled), and <strong>fasten your wristband directly on your wrist</strong>.<br>
+        3. <strong style="color:#DC2626;">⚠️ IMPORTANT: Once fastened, DO NOT remove or tear your wristband! Any removed or damaged wristband is strictly INVALID & VOID.</strong>
+      </div>
+    `;
 
+    async function submitBooking() {
+      if (!document.getElementById('agree-tnc').checked) {
+        alert('Please tick the checkbox confirming your transfer, Terms & Conditions, Wristband Policy, and Safety Rules.');
+        return;
+      }
+
+      const receiptFile = document.getElementById('inp-receipt').files[0];
       if (!receiptFile) {
         alert('Please upload your payment receipt screenshot/PDF.');
         return;
@@ -803,15 +1005,11 @@
         return;
       }
 
+      const cards = Array.from(document.querySelectorAll('.attendee-card[data-pkg-name]'));
       const randomOrderCode = Math.floor(1000 + Math.random() * 9000);
       const orderId = `ORD-${randomOrderCode}`;
       const leadName = cards[0].querySelector('.att-name').value.trim();
       const leadEmail = cards[0].querySelector('.att-email').value.trim();
-
-      if (!leadName || !leadEmail || !leadEmail.includes('@')) {
-        alert('Please fill in a valid Full Name and Email for Attendee #1 (Main Buyer).');
-        return;
-      }
 
       const attendeesPayload = [];
       for (let i = 0; i < cards.length; i++) {
@@ -822,14 +1020,6 @@
         const email = c.querySelector('.att-email').value.trim() || leadEmail;
         const shirtSelect = c.querySelector('.att-shirt');
         const shirtSize = shirtSelect ? shirtSelect.value : '-';
-
-        const cleanIc = ic.replace(/[-\s]/g, '');
-        const cleanPhone = phone.replace(/[-\s+]/g, '');
-
-        if (name.length < 2 || cleanIc.length < 6 || cleanPhone.length < 9 || !/^\d+$/.test(cleanPhone)) {
-          alert(`Please enter a valid real Name, IC/Passport (min 6 chars), and numeric WhatsApp Number (9-12 digits) for Attendee #${i + 1}.`);
-          return;
-        }
 
         const ticketId = `#SMF-2027-${randomOrderCode}-${i + 1}`;
         const isGroup = c.dataset.isGroup === 'true';
@@ -848,6 +1038,13 @@
           colorType: c.dataset.colorType
         });
       }
+
+      const emergencyContact = {
+        name: document.getElementById('ec-name').value.trim(),
+        ic: document.getElementById('ec-ic').value.trim(),
+        phone: document.getElementById('ec-phone').value.trim(),
+        email: document.getElementById('ec-email').value.trim()
+      };
 
       const submitBtn = document.getElementById('btn-submit-order');
       submitBtn.disabled = true;
@@ -869,6 +1066,7 @@
             leadEmail: leadEmail,
             totalPaid: totalPaid,
             attendees: attendeesPayload,
+            emergencyContact: emergencyContact,
             receiptBase64: base64Data,
             receiptName: receiptFile.name,
             receiptType: receiptFile.type
@@ -878,7 +1076,6 @@
         alert('Upload failed: ' + err.message);
       }
 
-      // 渲染待审核电子票据（隐藏二维码，等待财务核对后才解锁）
       const grid = document.getElementById('generated-tickets-grid');
       grid.innerHTML = '';
 
@@ -893,7 +1090,7 @@
           <div class="eticket-body">
             <p><span>Ticket ID:</span> <strong style="color:var(--primary-blue);">${att.ticketId}</strong></p>
             <p><span>Name:</span> <strong>${att.name}</strong></p>
-            <p><span>IC No:</span> <strong>${att.ic}</strong></p>
+            <p><span>IC No:</span> <strong>${maskICClient(att.ic)}</strong></p>
             <p><span>WhatsApp:</span> <strong>${att.phone}</strong></p>
             <p><span>Pass Type:</span> <strong style="text-align:right;max-width:60%;">${att.tierLabel}</strong></p>
             <p><span>T-Shirt Size:</span> <strong>${att.shirtSize}</strong></p>
@@ -907,6 +1104,7 @@
                 Unlocks automatically under <strong>My Ticket</strong> once our treasury team verifies your payment receipt.
               </p>
             </div>
+            ${REDEMPTION_GUIDE_HTML}
           </div>
         `;
         grid.appendChild(card);
@@ -953,14 +1151,16 @@
 
             const qrSectionHtml = t.isApproved
               ? `<div id="${qrId}" class="qr-box-holder"></div>
-                 <p style="font-size:0.8rem; color:#15803D; font-weight:700; margin-top:10px;">✅ Payment Verified • Present QR & IC at Gate</p>`
+                 <p style="font-size:0.8rem; color:#15803D; font-weight:700; margin-top:10px;">✅ Payment Verified • Present QR & IC at Gate</p>
+                 ${REDEMPTION_GUIDE_HTML}`
               : `<div class="qr-locked-box">
                    <div style="font-size:1.6rem; margin-bottom:4px;">🔒</div>
                    <strong style="font-size:0.88rem;">Entry QR Code Locked (${t.paymentStatus})</strong>
                    <p style="font-size:0.78rem; margin-top:4px; border:none; display:block; padding:0;">
                      Your receipt is under review by our treasury team. Refresh here once verified to reveal your QR code.
                    </p>
-                 </div>`;
+                 </div>
+                 ${REDEMPTION_GUIDE_HTML}`;
 
             card.innerHTML = `
               <div class="eticket-header">
@@ -970,9 +1170,10 @@
               <div class="eticket-body">
                 <p><span>Ticket ID:</span> <strong style="color:var(--primary-blue);">${t.ticketId}</strong></p>
                 <p><span>Name:</span> <strong>${t.name}</strong></p>
-                <p><span>IC No:</span> <strong>${t.ic}</strong></p>
+                <p><span>IC No:</span> <strong>${t.maskedIc}</strong></p>
                 <p><span>Pass Type:</span> <strong style="text-align:right;max-width:60%;">${t.packageText}</strong></p>
                 <p><span>T-Shirt Size:</span> <strong>${t.sizesText}</strong></p>
+                <p><span>Assigned Locker:</span> <strong style="color:#023E8A;">${t.lockerNo}</strong></p>
                 <p><span>Finance Check:</span> <strong style="color:${t.isApproved ? '#15803D' : '#D97706'};">${t.paymentStatus}</strong></p>
                 <p><span>Gate Status:</span> <strong>${t.checkinStatus}</strong></p>
               </div>

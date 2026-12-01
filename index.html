@@ -26,6 +26,7 @@
     body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
     h1, h2, h3, .brand-font { font-family: 'Montserrat', sans-serif; }
 
+    /* 开场 Loading 画面：纯透明背景、无圆形边框、放大 Logo */
     #splash-screen {
       position: fixed; inset: 0; z-index: 9999;
       background: linear-gradient(135deg, #023E8A 0%, #0077B6 55%, #00B4D8 100%);
@@ -35,14 +36,14 @@
     }
     #splash-screen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
     .splash-logo {
-      width: 170px; height: 170px; object-fit: contain; background: white; border-radius: 50%;
-      padding: 10px; border: 4px solid #FFD60A;
-      box-shadow: 0 0 35px rgba(255, 214, 10, 0.45);
+      width: 240px; height: 240px; object-fit: contain;
+      background: transparent; border: none; border-radius: 0; padding: 0;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.32));
       animation: splashFloat 1.6s ease-in-out infinite;
     }
     .splash-title {
       font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(1.4rem, 4vw, 2.2rem);
-      margin-top: 22px; letter-spacing: 1.5px; text-shadow: 0 3px 10px rgba(0,0,0,0.25);
+      margin-top: 20px; letter-spacing: 1.5px; text-shadow: 0 3px 10px rgba(0,0,0,0.25);
     }
     .splash-sub { color: #FFD60A; font-weight: 700; font-size: 1rem; margin-top: 6px; letter-spacing: 2px; }
     .splash-loader {
@@ -55,7 +56,7 @@
     }
     @keyframes splashFloat {
       0%, 100% { transform: scale(1) translateY(0); }
-      50% { transform: scale(1.06) translateY(-6px); }
+      50% { transform: scale(1.05) translateY(-6px); }
     }
     @keyframes splashProgress {
       0% { width: 0%; }
@@ -78,7 +79,6 @@
       display: flex; align-items: center; gap: 10px; flex-shrink: 0;
     }
 
-    /* 手机端左上角三条杠按钮（大屏隐藏） */
     .hamburger-btn {
       display: none;
       background: rgba(255, 255, 255, 0.14);
@@ -98,7 +98,7 @@
     }
 
     .nav-mini-logo {
-      width: 38px; height: 38px; border-radius: 50%; object-fit: contain; background: white; padding: 2px; border: 2px solid var(--duck-yellow);
+      width: 40px; height: 40px; object-fit: contain; background: transparent;
     }
 
     /* 大屏完整横向菜单 */
@@ -113,7 +113,7 @@
       background: var(--duck-yellow); color: var(--deep-ocean); padding: 7px 16px; border-radius: 20px; font-weight: 800;
     }
 
-    /* 手机直屏精简快捷栏（大屏隐藏） */
+    /* 手机直屏精简快捷栏 */
     .mobile-quick-nav {
       display: none;
       align-items: center; gap: 8px;
@@ -127,26 +127,29 @@
       background: var(--duck-yellow); color: var(--deep-ocean); font-weight: 800; padding: 6px 11px;
     }
 
-    /* 手机三条杠展开下拉抽屉 */
+    /* 手机三条杠展开下拉抽屉（纯文字无 Emoji 高级排版） */
     .mobile-drawer {
       display: none;
       flex-direction: column;
       background: #012A63;
       border-top: 1px solid rgba(255, 255, 255, 0.15);
       margin-top: 10px;
-      padding: 10px 6px;
+      padding: 8px 6px;
       border-radius: 14px;
-      gap: 4px;
+      gap: 2px;
     }
     .mobile-drawer.open { display: flex; }
     .mobile-drawer a {
-      color: #FFFFFF; text-decoration: none; font-size: 0.92rem; font-weight: 700;
-      padding: 11px 14px; border-radius: 10px; cursor: pointer;
+      color: #FFFFFF; text-decoration: none; font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem; font-weight: 700; letter-spacing: 0.3px;
+      padding: 12px 16px; border-radius: 10px; cursor: pointer;
       display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background 0.2s, color 0.2s;
     }
+    .mobile-drawer a:last-child { border-bottom: none; }
     .mobile-drawer a:hover { background: rgba(255, 255, 255, 0.12); color: var(--duck-yellow); }
 
-    /* 平板竖屏及手机直屏断点（<= 860px） */
     @media (max-width: 860px) {
       .hamburger-btn { display: inline-flex; }
       .nav-brand span { display: none; }
@@ -157,7 +160,7 @@
     /* ==================== 主体内容样式 ==================== */
     .hero {
       background: linear-gradient(135deg, var(--deep-ocean) 0%, var(--primary-blue) 55%, var(--sky-cyan) 100%);
-      color: white; text-align: center; padding: 56px 20px 76px;
+      color: white; text-align: center; padding: 52px 20px 76px;
     }
 
     .hero-badge {
@@ -165,9 +168,12 @@
       color: var(--duck-yellow); padding: 6px 16px; border-radius: 50px; font-size: 0.85rem; font-weight: 700; margin-bottom: 18px;
     }
 
+    /* 主页 Hero Logo：全透明无白圈、放大尺寸 */
     .hero-logo {
-      width: 210px; height: 210px; object-fit: contain; background: white; border-radius: 50%;
-      padding: 10px; box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25); margin: 0 auto 22px; display: block;
+      width: 280px; height: 280px; object-fit: contain;
+      background: transparent; border: none; border-radius: 0; padding: 0;
+      filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.28));
+      margin: 0 auto 20px; display: block;
     }
 
     .hero h1 { font-size: clamp(2rem, 5vw, 3.3rem); font-weight: 900; text-transform: uppercase; margin-bottom: 6px; text-shadow: 0 3px 12px rgba(0, 0, 0, 0.25); }
@@ -390,6 +396,7 @@
 </head>
 <body>
 
+  <!-- 全屏开场 Loading 幕布：纯透明无白圈放大 Logo -->
   <div id="splash-screen" onclick="closeSplash()">
     <img src="logo.png" alt="Splash Music Fiesta Logo" class="splash-logo" onerror="this.style.display='none'">
     <div class="splash-title">THE SPLASH MUSIC FIESTA 2027</div>
@@ -400,7 +407,6 @@
   <!-- 响应式顶部导航栏 -->
   <header>
     <div class="header-inner">
-      <!-- 左侧：手机直屏时 Logo 左边显示三条杠按钮，大屏自动隐藏三条杠 -->
       <div class="header-left">
         <button class="hamburger-btn" id="hamburger-btn" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
         <a onclick="switchToMain('#top-hero')" class="nav-brand">
@@ -412,14 +418,14 @@
       <!-- 大屏（电脑 / Laptop / 平板）完整导航栏 -->
       <nav class="desktop-nav">
         <a id="nav-faqs-btn" onclick="switchToFaqs()">FAQs</a>
-        <a onclick="switchToMain('#pricing')">Pricing</a>
+        <a onclick="switchToMain('#pricing')">Ticket Pricing</a>
         <a onclick="switchToMain('#tshirt-design')">T-Shirt Design</a>
         <a onclick="switchToMain('#map-direction')">Map Direction</a>
         <a onclick="switchToMain('#my-ticket')">My Ticket</a>
         <a onclick="switchToMain('#book-now')" class="nav-ticket-btn">Buy Tickets</a>
       </nav>
 
-      <!-- 手机直屏精简顶部栏（只保留 Map Direction、My Ticket、Buy Tickets） -->
+      <!-- 手机直屏精简顶部栏（只保留 Map Direction、My Ticket、Buy Ticket） -->
       <div class="mobile-quick-nav">
         <a onclick="switchToMain('#map-direction')">Map Direction</a>
         <a onclick="switchToMain('#my-ticket')">My Ticket</a>
@@ -427,14 +433,14 @@
       </div>
     </div>
 
-    <!-- 手机三条杠展开菜单（包含 Pricing、T-Shirt Design、FAQs 等全部入口） -->
+    <!-- 手机三条杠展开菜单（纯文字高级排版，无 Emoji） -->
     <div class="mobile-drawer" id="mobile-drawer">
-      <a onclick="switchToMain('#pricing')">💰 Ticket Pricing & Tiers <span>→</span></a>
-      <a onclick="switchToMain('#tshirt-design')">👕 Official T-Shirt Design <span>→</span></a>
-      <a onclick="switchToFaqs()">❓ FAQs & Help Center <span>→</span></a>
-      <a onclick="switchToMain('#map-direction')">🗺️ Map Direction & Venue <span>→</span></a>
-      <a onclick="switchToMain('#my-ticket')">🎟️ My Ticket & Locker Lookup <span>→</span></a>
-      <a onclick="switchToMain('#book-now')" style="color:var(--duck-yellow);">⚡ Buy Tickets Now <span>→</span></a>
+      <a onclick="switchToMain('#pricing')">Ticket Pricing <span>›</span></a>
+      <a onclick="switchToMain('#tshirt-design')">T-Shirt Design <span>›</span></a>
+      <a onclick="switchToFaqs()">FAQs <span>›</span></a>
+      <a onclick="switchToMain('#map-direction')">Map Direction <span>›</span></a>
+      <a onclick="switchToMain('#my-ticket')">My Ticket <span>›</span></a>
+      <a onclick="switchToMain('#book-now')" style="color:var(--duck-yellow);">Buy Tickets <span>›</span></a>
     </div>
   </header>
 
@@ -827,7 +833,6 @@
     const quantities = {};
     TICKET_PACKAGES.forEach(pkg => quantities[pkg.id] = 0);
 
-    // 手机三条杠抽屉菜单开关
     function toggleMobileMenu() {
       const drawer = document.getElementById('mobile-drawer');
       const btn = document.getElementById('hamburger-btn');
@@ -842,7 +847,6 @@
       if (btn) btn.innerText = '☰';
     }
 
-    // 视图切换：在主页面与独立隐藏式 FAQs 页面之间切换
     function switchToFaqs() {
       closeMobileMenu();
       document.getElementById('main-page-view').style.display = 'none';
